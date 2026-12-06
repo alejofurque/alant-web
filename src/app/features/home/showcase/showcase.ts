@@ -1,11 +1,9 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { useMotion } from '../../../core/motion/motion-runtime';
 import { Arrow } from '../../../shared/arrow/arrow';
 import { MotionToggle } from '../../../shared/motion-toggle/motion-toggle';
+import { PlaneKind } from '../../../shared/plane/plane';
 import { Escultura } from '../escultura/escultura';
-import { Plane, PlaneKind } from '../../../shared/plane/plane';
-import { mountShowcase } from './showcase.motion';
 
 interface ShowcaseService {
   id: string;
@@ -24,21 +22,15 @@ interface ShowcaseService {
 
 @Component({
   selector: 'app-showcase',
-  imports: [RouterLink, Arrow, MotionToggle, Plane, Escultura],
+  imports: [RouterLink, Arrow, MotionToggle, Escultura],
   templateUrl: './showcase.html',
-  styleUrls: ['./showcase.css', './showcase-stage.css'],
+  styleUrl: './showcase.css',
 })
 export class Showcase {
-  /** 0 = hero composition, 1–3 = the service currently read. */
-  readonly state = signal(0);
-  /** Pauses the looping flow animation while the stage is off screen. */
-  readonly paused = signal(true);
-
-  readonly captions = [
-    { code: '00', label: $localize`:@@showcase.caption0:Tres servicios, un mismo estándar` },
-    { code: '01', label: $localize`:@@showcase.caption1:Desarrollo web` },
-    { code: '02', label: $localize`:@@showcase.caption2:Software a medida` },
-    { code: '03', label: $localize`:@@showcase.caption3:Automatización e IA` },
+  readonly promises = [
+    $localize`:@@showcase.promise1:Hablás con quien construye`,
+    $localize`:@@showcase.promise2:Alcance claro antes de programar`,
+    $localize`:@@showcase.promise3:Código documentado y mantenible`,
   ];
 
   readonly services: ShowcaseService[] = [
@@ -100,34 +92,4 @@ export class Showcase {
       cta: $localize`:@@showcase.flow.cta:Quiero automatizar procesos`,
     },
   ];
-
-  constructor() {
-    const host = inject(ElementRef<HTMLElement>);
-    const destroyRef = inject(DestroyRef);
-
-    // Reading position drives captions, the gauge and the static (reduced-motion) poses.
-    afterNextRender(() => {
-      if (typeof IntersectionObserver === 'undefined') return;
-      const root = host.nativeElement as HTMLElement;
-      const steps = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries)
-            if (entry.isIntersecting)
-              this.state.set(Number((entry.target as HTMLElement).dataset['step']));
-        },
-        { rootMargin: '-50% 0px -50% 0px' },
-      );
-      root.querySelectorAll('[data-step]').forEach((step) => steps.observe(step));
-      const visibility = new IntersectionObserver(([entry]) =>
-        this.paused.set(!entry.isIntersecting),
-      );
-      visibility.observe(root.querySelector('.stage')!);
-      destroyRef.onDestroy(() => {
-        steps.disconnect();
-        visibility.disconnect();
-      });
-    });
-
-    useMotion(host, mountShowcase);
-  }
 }

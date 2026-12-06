@@ -1,25 +1,33 @@
 <footer class="dark">
   <div class="container footer-top">
-    <a
-      routerLink="/"
-      class="footer-brand"
-      aria-label="ALANT, volver al inicio"
-      i18n-aria-label="@@footer.home"
-      >ALANT<span aria-hidden="true">.</span></a
-    >
-    <p class="eyebrow">Software<br />Engineering Studio</p>
-    <nav aria-label="Navegación del pie" i18n-aria-label="@@footer.nav">
+    <div class="footer-id">
+      <a
+        routerLink="/"
+        class="footer-brand"
+        aria-label="ALANT, volver al inicio"
+        i18n-aria-label="@@footer.home"
+        >ALANT<span aria-hidden="true">.</span></a
+      >
+      <p i18n="@@footer.signature">Pensado en sistemas. Construido en detalle.</p>
+    </div>
+    <nav aria-labelledby="footer-site">
+      <p class="footer-label" id="footer-site" i18n="@@footer.site">Sitio</p>
       <a routerLink="/servicios" i18n="@@nav.services">Servicios</a
       ><a routerLink="/" fragment="soluciones" i18n="@@nav.solutions">Soluciones</a
-      ><a routerLink="/estudio" i18n="@@nav.studio">Estudio</a
-      ><a routerLink="/contacto" i18n="@@nav.contact">Contacto</a>
+      ><a routerLink="/" fragment="proceso" i18n="@@nav.process">Proceso</a
+      ><a routerLink="/estudio" i18n="@@nav.studio">Estudio</a>
+    </nav>
+    <nav aria-labelledby="footer-contact">
+      <p class="footer-label" id="footer-contact" i18n="@@nav.contact">Contacto</p>
+      <a routerLink="/contacto" i18n="@@footer.form">Formulario de consulta</a
+      ><a href="/consulta-alant.txt" download="consulta-alant.txt" i18n="@@footer.guide"
+        >Guía del proyecto</a
+      >
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p i18n="@@footer.copyright">© ALANT. Ingeniería con propósito.</p>
-    <span class="eyebrow" i18n="@@footer.signature"
-      >Pensado en sistemas. Construido en detalle.</span
-    ><a [href]="router.url.split('#')[0] + '#contenido'" class="back-top" i18n="@@footer.back"
+    <p i18n="@@footer.copyright">© ALANT · Software Engineering Studio</p>
+    <a [href]="router.url.split('#')[0] + '#contenido'" class="back-top" i18n="@@footer.back"
       >Volver arriba ↑</a
     >
   </div>

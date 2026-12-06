@@ -4,18 +4,21 @@
       <p class="kicker reveal" i18n="@@process.kicker">Cómo trabajamos</p>
       <div>
         <h2 id="process-title" class="reveal" i18n="@@process.heading">
-          Un proceso claro, de la primera conversación al uso diario.
+          Entender primero.<br /><span>Construir con criterio.</span>
         </h2>
         <p class="section-lede reveal" i18n="@@process.lede">
-          Sabés qué vamos a construir, en qué orden y qué vas a recibir en cada etapa.
+          Del problema a una primera entrega útil. Sabés qué vamos a construir, en qué orden y qué
+          vas a recibir en cada etapa.
         </p>
       </div>
     </div>
-    <div class="process-ruler" aria-hidden="true"><span></span></div>
     <ol class="steps">
       @for (step of steps; track step.title) {
         <li class="reveal">
-          <span class="step-no">{{ '0' + ($index + 1) }}</span>
+          <span class="step-head" aria-hidden="true"
+            ><span class="step-no">{{ '0' + ($index + 1) }}</span
+            ><span class="step-line"></span
+          ></span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
           <p class="step-out"><span i18n="@@process.result">Resultado</span>{{ step.result }}</p>

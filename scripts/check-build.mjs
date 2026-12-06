@@ -117,12 +117,11 @@ assert.deepEqual(
 );
 assert.equal(home.querySelector('app-projects, #proyectos, app-project-card'), null);
 assert.ok(!home.body.textContent.includes('Portfolio en preparación'));
-assert.equal(home.querySelectorAll('.space app-plane').length, 3);
-for (const plane of home.querySelectorAll('app-plane')) {
-  assert.equal(plane.getAttribute('aria-hidden'), 'true');
-  assert.equal(plane.querySelector('a, button, input'), null);
+assert.equal(home.querySelectorAll('#servicios .service-art').length, 3);
+for (const art of home.querySelectorAll('.service-art')) {
+  assert.equal(art.getAttribute('aria-hidden'), 'true');
+  assert.equal(art.querySelector('a, button, input'), null);
 }
-assert.match(home.querySelector('.stage-note').textContent, /Interfaces conceptuales/);
 // Escultura 3D del hero: imagen fija prerenderizada, decorativa, y Three.js fuera de la carga inicial.
 const escultura = home.querySelector('.hero app-escultura');
 assert.equal(escultura?.getAttribute('aria-hidden'), 'true');

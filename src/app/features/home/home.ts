@@ -63,18 +63,22 @@ export class Home {
     {
       title: $localize`:@@home.principle1.title:Hablás con quien construye.`,
       text: $localize`:@@home.principle1.text:Trabajás en contacto directo con quien desarrolla la solución, sin intermediarios.`,
+      icon: 'M7 4a3 3 0 1 1 0 6a3 3 0 1 1 0-6M13 10a3 3 0 1 1 0 6a3 3 0 1 1 0-6M9.3 9.3l1.6 1.6',
     },
     {
       title: $localize`:@@home.principle2.title:Alcance claro desde el inicio.`,
       text: $localize`:@@home.principle2.text:Acordamos qué construir primero y explicamos cada decisión técnica en términos de tu negocio.`,
+      icon: 'M3 5h14M3 10h9M3 15h11',
     },
     {
       title: $localize`:@@home.principle3.title:Código que se puede mantener.`,
       text: $localize`:@@home.principle3.text:Arquitectura clara, pruebas y documentación para que el software pueda crecer con tu empresa.`,
+      icon: 'M7 5l-4 5 4 5M13 5l4 5-4 5',
     },
     {
       title: $localize`:@@home.principle4.title:IA cuando aporta valor.`,
       text: $localize`:@@home.principle4.text:Definimos qué datos puede usar y qué acciones necesitan aprobación humana.`,
+      icon: 'M4 9h12v8H4zM7 9V6a3 3 0 0 1 6 0v3',
     },
   ];
 

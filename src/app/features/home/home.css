@@ -2,6 +2,7 @@
   --ink: var(--color-graphite);
   --paper: var(--color-offwhite);
   --mint: var(--color-mint);
+  --mint-dark: #2f6b45;
   --hair-dark: #11191b1c;
   --hair-light: #ffffff17;
   display: block;

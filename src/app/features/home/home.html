@@ -45,14 +45,22 @@
       <h2 id="principles-title" class="reveal" i18n>
         Criterio de ingeniería.<br /><span>Cercanía para construir.</span>
       </h2>
+      <p class="principles-lede reveal" i18n="@@home.principles.lede">
+        Trabajamos cerca de tu equipo: las decisiones técnicas las toma quien después escribe el
+        código.
+      </p>
       <a class="text-cta reveal" routerLink="/estudio"
         ><span i18n>Conocé el estudio</span><app-arrow
       /></a>
     </div>
     <ul class="principles-list">
       @for (principle of principles; track principle.title) {
-        <li class="tile reveal">
-          <span class="principle-no">{{ '0' + ($index + 1) }}</span>
+        <li class="principle reveal">
+          <span class="principle-top">
+            <span class="principle-icon" aria-hidden="true"
+              ><svg viewBox="0 0 20 20"><path [attr.d]="principle.icon" /></svg></span
+            ><span class="principle-no">{{ '0' + ($index + 1) }}</span>
+          </span>
           <h3>{{ principle.title }}</h3>
           <p>{{ principle.text }}</p>
         </li>
@@ -62,26 +70,28 @@
 </section>
 
 <section class="closing" id="contacto" aria-labelledby="closing-title">
-  <div class="wrap closing-inner">
-    <p class="kicker" i18n>Empecemos por una conversación</p>
-    <h2 id="closing-title" i18n>¿Qué necesitás<br /><span class="measure">construir</span>?</h2>
-    <div class="closing-side">
-      <p class="closing-lede" i18n>
-        Contanos tu idea o el problema que querés resolver. Revisamos tu consulta y coordinamos una
-        primera conversación.
-      </p>
-      <a class="cta-solid ink" routerLink="/contacto"
-        ><span i18n>Hablemos de tu proyecto</span><app-arrow
-      /></a>
-      <ul class="quick" aria-label="Consultas frecuentes" i18n-aria-label>
-        @for (group of examples; track group.type) {
-          <li>
-            <a routerLink="/contacto" [queryParams]="{ tipo: group.type }"
-              >{{ group.need }}<app-arrow
-            /></a>
-          </li>
-        }
-      </ul>
+  <div class="wrap">
+    <div class="closing-inner">
+      <p class="kicker" i18n>Empecemos por una conversación</p>
+      <h2 id="closing-title" i18n>¿Qué necesitás<br /><span class="measure">construir</span>?</h2>
+      <div class="closing-side">
+        <p class="closing-lede" i18n>
+          Contanos tu idea o el problema que querés resolver. Revisamos tu consulta y coordinamos
+          una primera conversación.
+        </p>
+        <a class="cta-solid" routerLink="/contacto"
+          ><span i18n>Hablemos de tu proyecto</span><app-arrow
+        /></a>
+        <ul class="quick" aria-label="Consultas frecuentes" i18n-aria-label>
+          @for (group of examples; track group.type) {
+            <li>
+              <a routerLink="/contacto" [queryParams]="{ tipo: group.type }"
+                >{{ group.need }}<app-arrow
+              /></a>
+            </li>
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>

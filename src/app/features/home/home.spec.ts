@@ -38,13 +38,14 @@ describe('Homepage navigation and contact', () => {
       '/contacto?tipo=automatizacion',
     ]);
 
-    // Conceptual planes are decorative and never imply working controls.
-    expect(page.querySelectorAll('.space app-plane').length).toBe(3);
-    for (const plane of page.querySelectorAll('app-plane')) {
-      expect(plane.getAttribute('aria-hidden')).toBe('true');
-      expect(plane.querySelector('a, button, input')).toBeNull();
+    // Conceptual interfaces are decorative and never imply working controls.
+    const arts = page.querySelectorAll('.service-art');
+    expect(arts.length).toBe(3);
+    for (const art of arts) {
+      expect(art.getAttribute('aria-hidden')).toBe('true');
+      expect(art.querySelector('a, button, input')).toBeNull();
     }
-    expect(page.querySelector('.stage-note')?.textContent).toContain('Interfaces conceptuales');
+    expect(page.querySelector('.hero .cta-ghost')?.getAttribute('href')).toBe('/#servicios');
 
     for (const id of ['inicio', 'servicios', 'soluciones', 'proceso', 'contacto'])
       expect(page.querySelector(`#${id}`)).not.toBeNull();
