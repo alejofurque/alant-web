@@ -38,7 +38,7 @@ describe('Homepage navigation and contact', () => {
       '/contacto?tipo=automatizacion',
     ]);
 
-    // Conceptual interfaces are decorative and never imply working controls.
+    // Service images are decorative (the card text describes them) and never imply working controls.
     const arts = page.querySelectorAll('.service-art');
     expect(arts.length).toBe(3);
     for (const art of arts) {

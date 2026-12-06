@@ -76,36 +76,24 @@
           [attr.aria-labelledby]="service.id + '-title'"
         >
           <div class="service-art" aria-hidden="true">
-            @switch (service.plane) {
-              @case ('web') {
-                <div class="mock mock-web">
-                  <span class="dots"><i></i><i></i><i></i></span>
-                  <span class="bar bar-title"></span>
-                  <span class="bar"></span>
-                  <span class="bar bar-short"></span>
-                  <span class="mock-button"></span>
-                </div>
-              }
-              @case ('system') {
-                <div class="mock mock-system">
-                  <span class="side"><i class="on"></i><i></i><i></i><i></i></span>
-                  <span class="main">
-                    <span class="kpis"><i></i><i></i><i class="on"></i></span>
-                    <span class="bar"></span>
-                    <span class="bar bar-dim"></span>
-                    <span class="bar"></span>
-                    <span class="bar bar-dim bar-short"></span>
-                  </span>
-                </div>
-              }
-              @default {
-                <div class="mock-flow">
-                  <span class="node"></span><span class="link"></span
-                  ><span class="node node-core"><i></i></span><span class="link"></span
-                  ><span class="node"></span>
-                </div>
-              }
-            }
+            <img
+              [src]="'/servicios/' + service.art + '-1000.webp'"
+              [srcset]="
+                '/servicios/' +
+                service.art +
+                '-640.webp 640w, /servicios/' +
+                service.art +
+                '-1000.webp 1000w, /servicios/' +
+                service.art +
+                '-1600.webp 1600w'
+              "
+              sizes="(min-width: 1100px) 410px, 92vw"
+              alt=""
+              width="1000"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="service-body">
             <p class="service-index">

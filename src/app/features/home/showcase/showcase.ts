@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Arrow } from '../../../shared/arrow/arrow';
-import { PlaneKind } from '../../../shared/plane/plane';
 import { Escultura } from '../escultura/escultura';
 
 interface ShowcaseService {
   id: string;
   index: string;
-  plane: PlaneKind;
+  /** Base de las imágenes en /servicios (640, 1000 y 1600 px de ancho). */
+  art: string;
   contactType: string;
   need: string;
   hint: string;
@@ -36,7 +36,7 @@ export class Showcase {
     {
       id: 'web',
       index: '01',
-      plane: 'web',
+      art: 'web',
       contactType: 'web',
       need: $localize`:@@showcase.web.need:Una web profesional`,
       hint: $localize`:@@showcase.web.hint:Sitios y páginas`,
@@ -55,7 +55,7 @@ export class Showcase {
     {
       id: 'sistemas',
       index: '02',
-      plane: 'system',
+      art: 'sistemas',
       contactType: 'software',
       need: $localize`:@@showcase.system.need:Un sistema a medida`,
       hint: $localize`:@@showcase.system.hint:Gestión y plataformas`,
@@ -74,7 +74,7 @@ export class Showcase {
     {
       id: 'automatizacion',
       index: '03',
-      plane: 'flow',
+      art: 'automatizacion',
       contactType: 'automatizacion',
       need: $localize`:@@showcase.flow.need:Automatizar tareas`,
       hint: $localize`:@@showcase.flow.hint:Integraciones e IA`,
