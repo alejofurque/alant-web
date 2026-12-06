@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Arrow } from '../../../shared/arrow/arrow';
-import { MotionToggle } from '../../../shared/motion-toggle/motion-toggle';
 import { PlaneKind } from '../../../shared/plane/plane';
 import { Escultura } from '../escultura/escultura';
 
@@ -22,7 +21,7 @@ interface ShowcaseService {
 
 @Component({
   selector: 'app-showcase',
-  imports: [RouterLink, Arrow, MotionToggle, Escultura],
+  imports: [RouterLink, Arrow, Escultura],
   templateUrl: './showcase.html',
   styleUrl: './showcase.css',
 })

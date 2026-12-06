@@ -88,18 +88,8 @@ a:hover app-arrow {
     padding-block: clamp(32px, 6vh, 64px) clamp(32px, 6vh, 64px);
   }
   .hero-art {
-    width: clamp(400px, min(38vw, calc((100svh - var(--header-h) - 230px) * 20 / 21)), 560px);
+    width: clamp(380px, min(36vw, calc((100svh - var(--header-h) - 260px) * 5 / 4)), 520px);
     margin: 0;
-  }
-}
-.hero-toggle {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-}
-@media (max-width: 600px) {
-  .hero-toggle {
-    position: static;
   }
 }
 .hero-eyebrow {

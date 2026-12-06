@@ -141,7 +141,6 @@ for (const archivo of await readdir(root)) {
       `Three.js (${archivo}) must not load with the initial HTML`,
     );
 }
-assert.equal(home.querySelector('app-motion-toggle button').style.visibility, 'hidden');
 assert.match(home.querySelector('h1').textContent, /Software hecho\s+a medida/);
 assert.equal(home.querySelector('.hero .cta').getAttribute('href'), '/contacto');
 assert.deepEqual(

@@ -73,11 +73,13 @@ export async function montarEscultura(
   panel(0.32, 9, '#ffffff', 9, [-5, 2.5, 3.2], [0, 1, 0]);
   panel(0.26, 9, '#eef4ff', 6, [5.4, 2.5, 2.2], [0, 1, 0]);
   panel(9, 0.22, '#ffffff', 7, [0, 5.2, -4], [0, 1, 0]);
-  panel(7, 3.5, '#ffffff', 1.7, [0.5, 4.6, 6.5], [0, 1.2, 0]);
+  panel(7, 3.5, '#ffffff', 0.5, [0.5, 4.6, 6.5], [0, 1.2, 0]);
   panel(0.35, 7, '#ffffff', 6, [-2.6, 2.4, 6.8], [0, 1.2, 0]);
   panel(0.25, 7, '#eef4ff', 4, [2.8, 2.4, 6.4], [0, 1.2, 0]);
-  panel(5, 2.5, '#97e5b3', 2.6, [-4, 4, -5], [0, 1, 0]);
-  panel(8, 0.6, '#ffffff', 1.3, [0, 0.6, 7], [0, 1, 0]);
+  panel(4, 2, '#97e5b3', 1.1, [-4, 4, -5], [0, 1, 0]);
+  panel(8, 0.6, '#ffffff', 0.35, [0, 0.6, 7], [0, 1, 0]);
+  // Difusor grande a la altura de la cámara: el reflejo amplio y suave sobre las caras de acero.
+  panel(5, 1.6, '#ffffff', 0.45, [2.2, 4.4, 7], [0, 1.2, 0]);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const entorno = pmrem.fromScene(estudio, 0.035).texture;
   pmrem.dispose();
@@ -106,12 +108,18 @@ export async function montarEscultura(
   clave.shadow.radius = 10;
   clave.shadow.blurSamples = 20;
   escena.add(clave);
-  const contraluz = new THREE.DirectionalLight('#97e5b3', 2.4);
+  const contraluz = new THREE.DirectionalLight('#97e5b3', 1.4);
   contraluz.position.set(-4, 3, -5);
   escena.add(contraluz);
-  escena.add(new THREE.HemisphereLight('#cfe9ff', '#0b1113', 0.35));
+  escena.add(new THREE.HemisphereLight('#cfe9ff', '#0b1113', 0.3));
+  // Luz mint dentro de la A y al ras de la base: tiñe las caras interiores, como en la foto de estudio.
+  const interior = new THREE.PointLight('#97e5b3', 0.8, 3, 2);
+  interior.position.set(0, 1.15, 0.55);
+  const ras = new THREE.PointLight('#97e5b3', 0.6, 2.2, 2);
+  ras.position.set(0, 0.12, 1.1);
+  escena.add(interior, ras);
 
-  /* Piso: reflejo real (solo escritorio), velo de piedra y sombra, que se apagan con la distancia. */
+  /* Piso: reflejo real (solo escritorio) y sombra, que se apagan con la distancia. */
   const reflejo = op.compacto
     ? null
     : new Reflector(new THREE.PlaneGeometry(14, 14), {
@@ -138,7 +146,7 @@ export async function montarEscultura(
             varying vec2 vPlano;
             void main() {
               vec4 r = texture2DProj(tDiffuse, vUv);
-              float f = (1.0 - smoothstep(0.8, 4.2, length(vPlano * vec2(0.8, 1.15)))) * 0.3;
+              float f = (1.0 - smoothstep(0.8, 4.2, length(vPlano * vec2(0.8, 1.15)))) * 0.42;
               gl_FragColor = vec4(r.rgb * color * f, r.a * f);
             }`,
         },
@@ -156,36 +164,6 @@ export async function montarEscultura(
     reflejo.position.y = -0.0712;
     escena.add(reflejo);
   }
-  const mascara = (() => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const g = c.getContext('2d')!;
-    const r = g.createRadialGradient(128, 128, 8, 128, 128, 128);
-    r.addColorStop(0, '#fff');
-    r.addColorStop(0.5, '#777');
-    r.addColorStop(1, '#000');
-    g.fillStyle = r;
-    g.fillRect(0, 0, 256, 256);
-    return new THREE.CanvasTexture(c);
-  })();
-  const velo = new THREE.Mesh(
-    new THREE.PlaneGeometry(9, 9),
-    new THREE.MeshPhysicalMaterial({
-      color: '#070c0d',
-      roughness: 0.38,
-      metalness: 0.2,
-      clearcoat: 0.5,
-      clearcoatRoughness: 0.3,
-      transparent: true,
-      opacity: 0.55,
-      alphaMap: mascara,
-      envMapIntensity: 0.45,
-      depthWrite: false,
-    }),
-  );
-  velo.rotation.x = -Math.PI / 2;
-  velo.position.y = -0.071;
-  escena.add(velo);
   const sombra = new THREE.Mesh(
     new THREE.PlaneGeometry(9, 9),
     new THREE.ShadowMaterial({ opacity: 0.6 }),
@@ -233,7 +211,7 @@ export async function montarEscultura(
   );
   composerLuz.renderToScreen = false;
   composerLuz.addPass(new RenderPass(escena, camara));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.22, 0);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.04, 0);
   composerLuz.addPass(bloom);
 
   // Imagen final con MSAA 4x. El último pase suma el brillo y conserva la transparencia.
@@ -267,8 +245,9 @@ export async function montarEscultura(
           vec3 color = lineal.a > 0.0001 ? lineal.rgb / lineal.a : vec3(0.0);
           color = sRGBTransferOETF(vec4(AgXToneMapping(color), 1.0)).rgb;
           vec4 base = vec4(color * lineal.a, lineal.a);
-          // El brillo está en lineal: se lleva a la pantalla de forma aproximada antes de sumarlo.
-          vec3 luz = pow(max(texture2D(tLuz, vUv).rgb, 0.0), vec3(1.0 / 2.2));
+          // El brillo se suma en lineal: con la curva gamma las colas casi nulas del difuminado
+          // se volvían visibles y teñían de verde un disco entero alrededor de la pieza.
+          vec3 luz = max(texture2D(tLuz, vUv).rgb, 0.0) * 1.3;
           vec3 rgb = base.rgb + luz + (azar(vUv * 1000.0 + tiempo) - 0.5) * 0.02 * base.a;
           // Lienzo premultiplicado: el brillo se suma al color sin tocar la transparencia, así la
           // página recibe luz aditiva (página + brillo) en lugar de quedar tapada por un velo.
@@ -305,14 +284,9 @@ export async function montarEscultura(
     estado.ox += (estado.px - estado.ox) * 0.05;
     estado.oy += (estado.py - estado.oy) * 0.05;
     const p = estado.progreso;
-    const respira = op.quieto ? 0 : Math.sin(t * 0.5) * 0.05;
+    // Sin movimiento autónomo: la pieza solo responde al scroll y al puntero.
     const despiece = suave(0.12, 0.85, p) * 0.75;
-    pivote.rotation.set(
-      0.05 + p * 0.12 + estado.oy * 0.05,
-      -0.62 + p * 0.85 + respira + estado.ox * 0.14,
-      0,
-    );
-    pivote.position.y = op.quieto ? 0 : Math.sin(t * 0.8) * 0.02 * (1 - despiece);
+    pivote.rotation.set(0.04 + p * 0.12 + estado.oy * 0.04, -0.18 + p * 0.8 + estado.ox * 0.1, 0);
     for (const pieza of piezas) {
       const pose = pieza.userData['pose'] as Pose;
       tmp.copy(pose.despiece).multiplyScalar(despiece);
@@ -324,12 +298,12 @@ export async function montarEscultura(
         pose.rotDespiece.z * despiece,
       );
     }
-    // Encuadre que garantiza que la pieza (≈ 3,7 × 3 m) entre entera en cualquier proporción.
+    // Encuadre que garantiza que la pieza (≈ 3,4 × 2,4 m) entre entera en cualquier proporción.
     const tg = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
-    const distancia = Math.max(1.75 / tg, 2.05 / (tg * camara.aspect)) + 1.2 + p * 1.4;
-    camara.position.set(0, 1.55 + p * 0.4, distancia);
-    camara.lookAt(0, 1.08, 0);
-    bloom.strength = 0.8 - p * 0.3;
+    const distancia = Math.max(1.45 / tg, 1.95 / (tg * camara.aspect)) + 0.9 + p * 1.4;
+    camara.position.set(0, 1.8 + p * 0.4, distancia);
+    camara.lookAt(0, 0.98, 0);
+    bloom.strength = 0.45 - p * 0.15;
     final.uniforms['tiempo'].value = op.quieto ? 0 : t % 10;
   }
 
@@ -424,7 +398,7 @@ export async function montarEscultura(
       Object.values(materiales).forEach((m) =>
         Array.isArray(m) ? m.forEach((t) => t.dispose()) : m.dispose(),
       );
-      [entorno, mascara].forEach((t) => t.dispose());
+      entorno.dispose();
       reflejo?.dispose();
       composer.dispose();
       composerLuz.dispose();

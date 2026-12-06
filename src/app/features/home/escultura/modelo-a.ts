@@ -1,13 +1,15 @@
-/* Escultura «A — Estructura»: estudio de forma, no isotipo aprobado.
+/* Escultura «A»: estudio de forma, no isotipo aprobado.
+   Dos patas macizas de bordes redondeados (grafito pulido y acero cepillado), una línea de luz
+   mint en el vértice, tres estantes de vidrio y una base fina con su línea de luz.
    Cada parte es un Mesh independiente con su pose de reposo y su vector de despiece, para que el
-   scroll pueda separarla y devolverla a su sitio. Unidades: metros de escena (alto ≈ 2,55). */
+   scroll pueda separarla y devolverla a su sitio. Unidades: metros de escena (alto ≈ 2,4). */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
-export const MEDIDAS = { alto: 2.55, semiluz: 1.3, ancho: 0.44, fondo: 0.46, ranura: 0.024 };
+export const MEDIDAS = { alto: 2.4, semiluz: 1.22, ancho: 0.4, fondo: 0.5, ranura: 0.03 };
 
 const MINT = new THREE.Color('#97e5b3');
 
@@ -24,165 +26,143 @@ function lienzo(tam: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   return [c, c.getContext('2d')!];
 }
 
-function textura(c: HTMLCanvasElement, anisotropia: number): THREE.CanvasTexture {
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.colorSpace = THREE.NoColorSpace;
-  t.anisotropy = anisotropia;
-  return t;
-}
-
 // Vetas finas en una dirección: rugosidad y relieve del metal cepillado.
 function texturaCepillado(tam: number): THREE.CanvasTexture {
   const [c, g] = lienzo(tam);
-  g.fillStyle = '#8a8a8a';
+  g.fillStyle = '#7a7a7a';
   g.fillRect(0, 0, tam, tam);
-  for (let i = 0; i < tam * 2.5; i++) {
+  for (let i = 0; i < tam * 3; i++) {
     const y = Math.random() * tam;
-    const v = 110 + Math.random() * 60;
-    g.strokeStyle = `rgba(${v},${v},${v},${0.08 + Math.random() * 0.18})`;
-    g.lineWidth = Math.random() < 0.9 ? 0.6 : 1.4;
+    const v = 100 + Math.random() * 70;
+    g.strokeStyle = `rgba(${v},${v},${v},${0.06 + Math.random() * 0.16})`;
+    g.lineWidth = Math.random() < 0.92 ? 0.5 : 1.2;
     g.beginPath();
     g.moveTo(0, y);
-    g.lineTo(tam, y + (Math.random() - 0.5) * 3);
+    g.lineTo(tam, y + (Math.random() - 0.5) * 2);
     g.stroke();
   }
-  return textura(c, 16);
-}
-
-function texturaPiedra(tam: number): THREE.CanvasTexture {
-  const [c, g] = lienzo(tam);
-  g.fillStyle = '#7d7d7d';
-  g.fillRect(0, 0, tam, tam);
-  for (let i = 0; i < 9000; i++) {
-    const v = 90 + Math.random() * 80;
-    g.fillStyle = `rgba(${v},${v},${v},0.12)`;
-    g.fillRect(Math.random() * tam, Math.random() * tam, 2, 2);
-  }
-  return textura(c, 4);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.NoColorSpace;
+  t.anisotropy = 16;
+  return t;
 }
 
 export function crearMateriales(compacto: boolean) {
   const cepillado = texturaCepillado(compacto ? 1024 : 2048);
-  const piedra = texturaPiedra(512);
   const angulo = Math.atan2(MEDIDAS.alto, MEDIDAS.semiluz);
-  const titanio = new THREE.MeshPhysicalMaterial({
-    name: 'titanio-cepillado',
-    color: '#d3d9d9',
+  const acero = new THREE.MeshPhysicalMaterial({
+    name: 'acero-cepillado',
+    color: '#c2cac9',
     metalness: 1,
-    roughness: 0.3,
+    roughness: 0.22,
     roughnessMap: cepillado,
     bumpMap: cepillado,
-    bumpScale: 0.25,
-    anisotropy: 0.75,
-    anisotropyRotation: angulo,
-    envMapIntensity: 1.15,
+    bumpScale: 0.12,
+    anisotropy: 0.35,
+    anisotropyRotation: -angulo,
+    envMapIntensity: 1.05,
   });
   const grafito = new THREE.MeshPhysicalMaterial({
-    name: 'grafito-satinado',
-    color: '#4a565a',
+    name: 'grafito-pulido',
+    color: '#323c3f',
     metalness: 1,
-    roughness: 0.42,
+    roughness: 0.15,
     roughnessMap: cepillado,
-    anisotropy: 0.5,
-    anisotropyRotation: -angulo,
+    anisotropy: 0.4,
+    anisotropyRotation: angulo,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.08,
     envMapIntensity: 1.1,
   });
-  const satinado = new THREE.MeshPhysicalMaterial({
-    name: 'acero-satinado',
-    color: '#aeb7b6',
+  const base = new THREE.MeshPhysicalMaterial({
+    name: 'acero-base',
+    color: '#b9c2c1',
     metalness: 1,
     roughness: 0.34,
-    envMapIntensity: 0.8,
+    anisotropy: 0.7,
+    envMapIntensity: 0.9,
   });
   const vidrio = new THREE.MeshPhysicalMaterial({
-    name: 'vidrio-mint',
-    color: '#f1fff6',
-    roughness: 0.08,
+    name: 'vidrio-estante',
+    color: '#e9fcef',
+    roughness: 0.06,
     transmission: 1,
-    thickness: 0.35,
-    ior: 1.52,
+    thickness: 0.05,
+    ior: 1.5,
     attenuationColor: new THREE.Color('#5fcf8d'),
-    attenuationDistance: 0.55,
-    specularIntensity: 0.6,
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.12,
-    envMapIntensity: 1.05,
-    transparent: true,
-  });
-  const vidrioFino = vidrio.clone();
-  vidrioFino.name = 'vidrio-estrato';
-  Object.assign(vidrioFino, {
-    thickness: 0.06,
-    attenuationDistance: 1.2,
-    roughness: 0.12,
-    transmission: 0.96,
-    emissiveIntensity: 0.035,
+    attenuationDistance: 0.6,
+    specularIntensity: 0.8,
     clearcoat: 1,
-    clearcoatRoughness: 0.04,
-  });
-  vidrioFino.color = new THREE.Color('#e9fcef');
-  vidrioFino.emissive = new THREE.Color('#97e5b3');
-  const piedraMat = new THREE.MeshPhysicalMaterial({
-    name: 'piedra-grafito',
-    color: '#151d20',
-    roughness: 0.42,
-    roughnessMap: piedra,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 0.7,
+    clearcoatRoughness: 0.03,
+    emissive: MINT,
+    emissiveIntensity: 0.03,
+    envMapIntensity: 1.1,
+    transparent: true,
   });
   // Luz por encima de 1: el pase de brillo selectivo la recoge; no la afecta el tono.
   const luz = new THREE.MeshBasicMaterial({
     name: 'luz-mint',
-    color: MINT.clone().multiplyScalar(2.4),
+    color: MINT.clone().multiplyScalar(1.9),
     toneMapped: false,
   });
-  // Cantos: líneas con grosor real en píxeles (las de 1 px se ven aserradas).
+  // Cantos de los estantes: líneas con grosor real en píxeles.
   const canto = new LineMaterial({
     color: MINT,
-    linewidth: 1.6,
+    linewidth: 1.4,
     transparent: true,
-    opacity: 0.36,
+    opacity: 0.4,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  return {
-    titanio,
-    grafito,
-    satinado,
-    vidrio,
-    vidrioFino,
-    piedra: piedraMat,
-    luz,
-    canto,
-    texturas: [cepillado, piedra],
-  };
+  return { acero, grafito, base, vidrio, luz, canto, texturas: [cepillado] };
 }
 
 export type Materiales = ReturnType<typeof crearMateriales>;
 
 const BISEL = {
   bevelEnabled: true,
-  bevelThickness: 0.014,
-  bevelSize: 0.014,
-  bevelSegments: 8,
-  curveSegments: 1,
+  bevelThickness: 0.035,
+  bevelSize: 0.03,
+  bevelSegments: 10,
+  curveSegments: 24,
 };
 
-// Una pata: paralelogramo con corte horizontal en la base y vertical en el vértice (inglete).
-function perfilPata(lado: 1 | -1): THREE.Shape {
-  const { alto: H, semiluz: B, ancho: W, ranura } = MEDIDAS;
-  const g = ranura / 2 + BISEL.bevelSize;
-  const puntos: [number, number][] = [
-    [-B, 0],
-    [-B + W, 0],
-    [-g, (H * (B - W - g)) / B],
-    [-g, (H * (B - g)) / B],
-  ];
-  const p = puntos.map(([x, y]) => new THREE.Vector2(x * lado, y));
-  if (lado > 0) p.reverse();
-  return new THREE.Shape(p);
+const G = MEDIDAS.ranura / 2 + BISEL.bevelSize;
+const Y_PUNTA = (MEDIDAS.alto * (MEDIDAS.semiluz - G)) / MEDIDAS.semiluz;
+// La pata izquierda termina un poco antes: la derecha corona el vértice, como en la referencia.
+const RECORTE_IZQUIERDA = 0.24;
+
+/* Una pata: corte horizontal en la base, canto vertical junto a la ranura del vértice y punta
+   redondeada. lado = -1 izquierda, 1 derecha. */
+function perfilPata(lado: 1 | -1, recorte = 0): THREE.Shape {
+  const { alto: H, semiluz: B, ancho: W } = MEDIDAS;
+  const yInterior = (H * (B - W - G)) / B;
+  const yTope = Y_PUNTA - recorte;
+  const xExterior = (y: number) => B * (1 - y / H);
+  const radio = recorte ? 0.05 : 0.2;
+  // Punto del canto exterior a `radio` de la esquina superior.
+  const esquina = new THREE.Vector2(recorte ? xExterior(yTope) : G, yTope);
+  const largo = Math.hypot(B - esquina.x, yTope);
+  const sobreCanto = new THREE.Vector2(
+    esquina.x + ((B - esquina.x) / largo) * radio,
+    yTope - (yTope / largo) * radio,
+  );
+  const x = (v: number) => v * lado;
+  const s = new THREE.Shape();
+  s.moveTo(x(B), 0);
+  s.lineTo(x(B - W), 0);
+  s.lineTo(x(G), yInterior);
+  if (recorte) {
+    s.lineTo(x(G), yTope);
+    s.lineTo(x(esquina.x - radio * 0.6), yTope);
+    s.quadraticCurveTo(x(esquina.x), esquina.y, x(sobreCanto.x), sobreCanto.y);
+  } else {
+    s.lineTo(x(G), yTope - radio);
+    s.quadraticCurveTo(x(G), yTope, x(sobreCanto.x), sobreCanto.y);
+  }
+  s.lineTo(x(B), 0);
+  return s;
 }
 
 function extruir(perfil: THREE.Shape, fondo: number): THREE.BufferGeometry {
@@ -213,7 +193,7 @@ interface OpcionesPieza {
 }
 
 export function crearA(mat: Materiales) {
-  const { alto: H, fondo: D } = MEDIDAS;
+  const { fondo: D } = MEDIDAS;
   const grupo = new THREE.Group();
   grupo.name = 'ALANT-A';
   const piezas: THREE.Mesh[] = [];
@@ -252,67 +232,55 @@ export function crearA(mat: Materiales) {
     return malla;
   };
 
-  agregar('pata-izquierda', extruir(perfilPata(-1), D), mat.titanio, {
-    despiece: new THREE.Vector3(-0.46, 0.05, -0.08),
-    rotDespiece: new THREE.Euler(0, 0.12, 0.05),
+  agregar('pata-izquierda', extruir(perfilPata(-1, RECORTE_IZQUIERDA), D), mat.grafito, {
+    despiece: new THREE.Vector3(-0.5, 0.06, -0.1),
+    rotDespiece: new THREE.Euler(0, 0.14, 0.06),
   });
-  const fondoGrafito = 0.27;
-  const fondoVidrio = 0.17;
-  const separacion = 0.02;
-  agregar('pata-derecha-grafito', extruir(perfilPata(1), fondoGrafito), mat.grafito, {
-    desplazar: new THREE.Vector3(0, 0, -D / 2 + fondoGrafito / 2),
-    despiece: new THREE.Vector3(0.42, 0.03, -0.32),
-    rotDespiece: new THREE.Euler(0, -0.12, -0.04),
+  agregar('pata-derecha', extruir(perfilPata(1), D), mat.acero, {
+    despiece: new THREE.Vector3(0.5, 0.04, -0.2),
+    rotDespiece: new THREE.Euler(0, -0.14, -0.05),
   });
-  agregar('pata-derecha-vidrio', extruir(perfilPata(1), fondoVidrio - separacion), mat.vidrio, {
-    desplazar: new THREE.Vector3(0, 0, D / 2 - fondoVidrio / 2 + separacion / 2),
-    despiece: new THREE.Vector3(0.72, 0.06, 0.62),
-    rotDespiece: new THREE.Euler(0, -0.22, -0.03),
-    sombra: false,
-    cantos: true,
-  });
-  const yRanura = (H * (MEDIDAS.semiluz - MEDIDAS.ancho)) / MEDIDAS.semiluz;
-  agregar('hoja-de-luz', new THREE.BoxGeometry(0.012, H - yRanura - 0.06, D * 0.82), mat.luz, {
-    desplazar: new THREE.Vector3(0, yRanura + (H - yRanura - 0.06) / 2 + 0.02, 0),
-    despiece: new THREE.Vector3(0, 0.42, 0),
+
+  // Línea de luz en la ranura del vértice, a ras del frente: sube hasta el tope de la pata izquierda.
+  const largoLuz = 0.72;
+  const yLuz = Y_PUNTA - RECORTE_IZQUIERDA + 0.06 - largoLuz / 2;
+  agregar('hoja-de-luz', new RoundedBoxGeometry(0.026, largoLuz, 0.03, 2, 0.011), mat.luz, {
+    desplazar: new THREE.Vector3(-0.002, yLuz, D / 2 + 0.002),
+    despiece: new THREE.Vector3(0, 0.45, 0.25),
     sombra: false,
   });
-  const yBarra = 0.92;
-  agregar(
-    'travesano',
-    new RoundedBoxGeometry(anchoExterior(yBarra) - 0.5, 0.11, 0.3, 6, 0.022),
-    mat.satinado,
-    {
-      desplazar: new THREE.Vector3(0, yBarra, -0.02),
-      despiece: new THREE.Vector3(0, 0, 0.5),
-    },
-  );
-  [
-    { y: 0.38, z: 0.07, recorte: 0.3, abanico: -1 },
-    { y: 0.64, z: -0.05, recorte: 0.34, abanico: 0 },
-    { y: 1.24, z: 0.05, recorte: 0.3, abanico: 1 },
-  ].forEach(({ y, z, recorte, abanico }, i) =>
+
+  // Estantes de vidrio: atraviesan las patas y asoman un poco por delante.
+  [0.42, 0.74, 1.12].forEach((y, i) =>
     agregar(
-      `estrato-${i + 1}`,
-      new RoundedBoxGeometry(anchoExterior(y) - recorte, 0.026, 0.74, 4, 0.009),
-      mat.vidrioFino,
+      `estante-${i + 1}`,
+      new RoundedBoxGeometry(anchoExterior(y) * 0.8, 0.034, D + 0.08, 4, 0.016),
+      mat.vidrio,
       {
-        desplazar: new THREE.Vector3(0, y, z),
-        despiece: new THREE.Vector3(0, abanico * 0.22, 0.72 + i * 0.12),
-        rotDespiece: new THREE.Euler(0.05 * abanico, 0, 0),
+        desplazar: new THREE.Vector3(0.02, y, 0.04),
+        despiece: new THREE.Vector3(0, (i - 1) * 0.22, 0.75 + i * 0.12),
+        rotDespiece: new THREE.Euler(0.04 * (i - 1), 0, 0),
         sombra: false,
         cantos: true,
-        capa: abanico,
+        capa: i - 1,
       },
     ),
   );
-  const zocalo = agregar('zocalo', new RoundedBoxGeometry(3.7, 0.07, 1.6, 6, 0.024), mat.piedra, {
-    desplazar: new THREE.Vector3(0, -0.035, 0),
-    despiece: new THREE.Vector3(0, -0.3, 0),
-  });
-  const linea = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.004, 0.012), mat.luz);
+
+  const fondoBase = 1.15;
+  const zocalo = agregar(
+    'zocalo',
+    new RoundedBoxGeometry(3.4, 0.07, fondoBase, 6, 0.022),
+    mat.base,
+    {
+      desplazar: new THREE.Vector3(0.05, -0.035, 0.08),
+      despiece: new THREE.Vector3(0, -0.3, 0),
+    },
+  );
+  zocalo.receiveShadow = false; // el VSM rayaba el canto trasero de la placa
+  const linea = new THREE.Mesh(new RoundedBoxGeometry(3.3, 0.014, 0.012, 2, 0.005), mat.luz);
   linea.name = 'zocalo-linea';
-  linea.position.set(0, 0.036, 0.72);
+  linea.position.set(0, -0.004, fondoBase / 2 + 0.002);
   zocalo.add(linea);
 
   return { grupo, piezas, lineas };

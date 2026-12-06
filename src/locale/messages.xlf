@@ -518,14 +518,6 @@
         <source>Con alcance, etapas y prioridades, antes de escribir código.</source>
       </segment>
     </unit>
-    <unit id="escultura.nota">
-      <notes>
-        <note category="location">src/app/features/home/escultura/escultura.ts:39,41</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Pieza A</pc> Estudio de forma · 3D</source>
-      </segment>
-    </unit>
     <unit id="2330187036884974648">
       <notes>
         <note category="location">src/app/features/home/home.html:6,7</note>
@@ -931,7 +923,7 @@
     </unit>
     <unit id="2446861459872661978">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:40,41</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:39,40</note>
       </notes>
       <segment>
         <source>¿Qué necesitás?</source>
@@ -939,7 +931,7 @@
     </unit>
     <unit id="showcase.services.kicker">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:62,64</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:61,63</note>
       </notes>
       <segment>
         <source>Servicios</source>
@@ -947,7 +939,7 @@
     </unit>
     <unit id="showcase.services.heading">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:65,67</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:64,66</note>
       </notes>
       <segment>
         <source> Tres maneras de poner la tecnología a trabajar para tu empresa. </source>
@@ -955,7 +947,7 @@
     </unit>
     <unit id="showcase.services.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:68,71</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:67,70</note>
       </notes>
       <segment>
         <source> Cada proyecto empieza por entender tu operación. Después elegimos la herramienta correcta. </source>
@@ -963,7 +955,7 @@
     </unit>
     <unit id="5043134966263440425">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:126</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:125</note>
       </notes>
       <segment>
         <source>Ideal si</source>
@@ -971,7 +963,7 @@
     </unit>
     <unit id="6859092886471764663">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:136,137</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:135,136</note>
       </notes>
       <segment>
         <source>Ver en detalle</source>
@@ -979,7 +971,7 @@
     </unit>
     <unit id="showcase.promise1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:31</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:30</note>
       </notes>
       <segment>
         <source>Hablás con quien construye</source>
@@ -987,7 +979,7 @@
     </unit>
     <unit id="showcase.promise2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:32</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:31</note>
       </notes>
       <segment>
         <source>Alcance claro antes de programar</source>
@@ -995,7 +987,7 @@
     </unit>
     <unit id="showcase.promise3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:33</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:32</note>
       </notes>
       <segment>
         <source>Código documentado y mantenible</source>
@@ -1003,7 +995,7 @@
     </unit>
     <unit id="showcase.web.need">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:41</note>
       </notes>
       <segment>
         <source>Una web profesional</source>
@@ -1011,7 +1003,7 @@
     </unit>
     <unit id="showcase.web.hint">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:43</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
         <note category="location">src/app/features/services/services.data.ts:27</note>
       </notes>
       <segment>
@@ -1020,7 +1012,7 @@
     </unit>
     <unit id="showcase.web.name">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:44</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:43</note>
         <note category="location">src/app/features/services/services.data.ts:26</note>
       </notes>
       <segment>
@@ -1029,7 +1021,7 @@
     </unit>
     <unit id="showcase.web.title">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:45</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:44</note>
       </notes>
       <segment>
         <source>Una web a la altura de tu empresa.</source>
@@ -1037,7 +1029,7 @@
     </unit>
     <unit id="showcase.web.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:46</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:45</note>
       </notes>
       <segment>
         <source>Sitios corporativos y páginas profesionales que explican con claridad qué hacés, transmiten confianza y facilitan que te contacten. Rápidos, accesibles y preparados para buscadores.</source>
@@ -1045,7 +1037,7 @@
     </unit>
     <unit id="showcase.web.item1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:48</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:47</note>
         <note category="location">src/app/features/services/services.data.ts:34</note>
       </notes>
       <segment>
@@ -1054,7 +1046,7 @@
     </unit>
     <unit id="showcase.web.item2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:49</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:48</note>
       </notes>
       <segment>
         <source>Páginas para un servicio o lanzamiento</source>
@@ -1062,7 +1054,7 @@
     </unit>
     <unit id="showcase.web.item3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:50</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:49</note>
       </notes>
       <segment>
         <source>Formularios, reservas y consultas</source>
@@ -1070,7 +1062,7 @@
     </unit>
     <unit id="showcase.web.item4">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:51</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:50</note>
       </notes>
       <segment>
         <source>Funciones comerciales a medida</source>
@@ -1078,7 +1070,7 @@
     </unit>
     <unit id="showcase.web.ideal">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:53</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:52</note>
       </notes>
       <segment>
         <source>necesitás tu primera web profesional o renovar una que ya no representa a tu empresa.</source>
@@ -1086,7 +1078,7 @@
     </unit>
     <unit id="showcase.web.cta">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:54</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:53</note>
       </notes>
       <segment>
         <source>Quiero una web profesional</source>
@@ -1094,7 +1086,7 @@
     </unit>
     <unit id="showcase.system.need">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:61</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:60</note>
       </notes>
       <segment>
         <source>Un sistema a medida</source>
@@ -1102,7 +1094,7 @@
     </unit>
     <unit id="showcase.system.hint">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:62</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:61</note>
         <note category="location">src/app/features/services/services.data.ts:48</note>
       </notes>
       <segment>
@@ -1111,7 +1103,7 @@
     </unit>
     <unit id="showcase.system.name">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:63</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:62</note>
         <note category="location">src/app/features/services/services.data.ts:47</note>
       </notes>
       <segment>
@@ -1120,7 +1112,7 @@
     </unit>
     <unit id="showcase.system.title">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:64</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:63</note>
       </notes>
       <segment>
         <source>Un sistema propio, pensado para cómo trabajás.</source>
@@ -1128,7 +1120,7 @@
     </unit>
     <unit id="showcase.system.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:65</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:64</note>
       </notes>
       <segment>
         <source>Sistemas de gestión, portales y herramientas internas que reemplazan planillas dispersas, ordenan la información y le dan a tu equipo un solo lugar para trabajar.</source>
@@ -1136,7 +1128,7 @@
     </unit>
     <unit id="showcase.system.item1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:67</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:66</note>
       </notes>
       <segment>
         <source>Sistemas de gestión</source>
@@ -1144,7 +1136,7 @@
     </unit>
     <unit id="showcase.system.item2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:68</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:67</note>
       </notes>
       <segment>
         <source>Portales para clientes y proveedores</source>
@@ -1152,7 +1144,7 @@
     </unit>
     <unit id="showcase.system.item3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:69</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:68</note>
       </notes>
       <segment>
         <source>Herramientas internas con permisos por rol</source>
@@ -1160,7 +1152,7 @@
     </unit>
     <unit id="showcase.system.item4">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:70</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:69</note>
       </notes>
       <segment>
         <source>Paneles de seguimiento y productos digitales</source>
@@ -1168,7 +1160,7 @@
     </unit>
     <unit id="showcase.system.ideal">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:72</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:71</note>
       </notes>
       <segment>
         <source>tu operación ya no entra en planillas o un software genérico te obliga a trabajar a su manera.</source>
@@ -1176,7 +1168,7 @@
     </unit>
     <unit id="showcase.system.cta">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:73</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:72</note>
       </notes>
       <segment>
         <source>Quiero un sistema a medida</source>
@@ -1184,7 +1176,7 @@
     </unit>
     <unit id="showcase.flow.need">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:80</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:79</note>
       </notes>
       <segment>
         <source>Automatizar tareas</source>
@@ -1192,7 +1184,7 @@
     </unit>
     <unit id="showcase.flow.hint">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:81</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:80</note>
         <note category="location">src/app/features/services/services.data.ts:69</note>
       </notes>
       <segment>
@@ -1201,7 +1193,7 @@
     </unit>
     <unit id="showcase.flow.name">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:82</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:81</note>
       </notes>
       <segment>
         <source>Automatización, integraciones e IA</source>
@@ -1209,7 +1201,7 @@
     </unit>
     <unit id="showcase.flow.title">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:83</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:82</note>
       </notes>
       <segment>
         <source>Que las tareas repetitivas se hagan solas.</source>
@@ -1217,7 +1209,7 @@
     </unit>
     <unit id="showcase.flow.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:84</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:83</note>
       </notes>
       <segment>
         <source>Conectamos las herramientas que ya usás —ventas, gestión, pagos, email o WhatsApp— y automatizamos los pasos que hoy se hacen a mano. Sumamos inteligencia artificial cuando aporta un beneficio real, con control humano donde importa.</source>
@@ -1225,7 +1217,7 @@
     </unit>
     <unit id="showcase.flow.item1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:86</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:85</note>
       </notes>
       <segment>
         <source>Integración entre sistemas y plataformas</source>
@@ -1233,7 +1225,7 @@
     </unit>
     <unit id="showcase.flow.item2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:87</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:86</note>
       </notes>
       <segment>
         <source>Flujos de pedidos, documentos y mensajes</source>
@@ -1241,7 +1233,7 @@
     </unit>
     <unit id="showcase.flow.item3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:88</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:87</note>
       </notes>
       <segment>
         <source>Asistentes con IA sobre información autorizada</source>
@@ -1249,7 +1241,7 @@
     </unit>
     <unit id="showcase.flow.item4">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:89</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:88</note>
       </notes>
       <segment>
         <source>Avisos y reportes automáticos</source>
@@ -1257,7 +1249,7 @@
     </unit>
     <unit id="showcase.flow.ideal">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:91</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:90</note>
       </notes>
       <segment>
         <source>tu equipo carga los mismos datos en varios lugares o responde siempre las mismas consultas.</source>
@@ -1265,7 +1257,7 @@
     </unit>
     <unit id="showcase.flow.cta">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:92</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:91</note>
       </notes>
       <segment>
         <source>Quiero automatizar procesos</source>
@@ -2279,30 +2271,6 @@
       </notes>
       <segment>
         <source>Abrir menú</source>
-      </segment>
-    </unit>
-    <unit id="motion.toggle">
-      <notes>
-        <note category="location">src/app/shared/motion-toggle/motion-toggle.ts:9,10</note>
-      </notes>
-      <segment>
-        <source>Animaciones</source>
-      </segment>
-    </unit>
-    <unit id="motion.reduced">
-      <notes>
-        <note category="location">src/app/shared/motion-toggle/motion-toggle.ts:18,20</note>
-      </notes>
-      <segment>
-        <source>Movimiento reducido</source>
-      </segment>
-    </unit>
-    <unit id="motion.active">
-      <notes>
-        <note category="location">src/app/shared/motion-toggle/motion-toggle.ts:20,23</note>
-      </notes>
-      <segment>
-        <source>Movimiento activo</source>
       </segment>
     </unit>
     <unit id="page.breadcrumb">

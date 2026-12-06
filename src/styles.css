@@ -286,6 +286,13 @@ app-system-diagram {
   font-weight: 560;
   text-decoration: none;
 }
+/* Clase doble: los reseteos de componentes (a[_ngcontent] { color: inherit }) no deben ganarle. */
+.cta-solid.cta-solid {
+  color: var(--color-graphite);
+}
+.cta-solid.ink.ink {
+  color: var(--color-offwhite);
+}
 .cta-solid {
   display: inline-flex;
   align-items: center;

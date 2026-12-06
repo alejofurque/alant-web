@@ -27,16 +27,15 @@ import type { Escultura as EsculturaEscena } from './escena-a';
         /escultura/alant-a-800.webp   800w,
         /escultura/alant-a-1200.webp 1200w
       "
-      sizes="(min-width: 1100px) 52vw, 92vw"
+      sizes="(min-width: 1100px) 520px, 92vw"
       alt=""
       width="1200"
-      height="1260"
+      height="960"
       decoding="async"
       fetchpriority="high"
       [class.oculto]="lista()"
     />
     <canvas #lienzo class="lienzo" [class.visible]="lista()"></canvas>
-    <p class="nota" i18n="@@escultura.nota"><span>Pieza A</span> Estudio de forma · 3D</p>
   `,
   styleUrl: './escultura.css',
   host: { 'aria-hidden': 'true' },
