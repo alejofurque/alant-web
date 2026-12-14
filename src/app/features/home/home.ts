@@ -13,72 +13,65 @@ import { Showcase } from './showcase/showcase';
   styleUrls: ['./home.css', './home-sections.css'],
 })
 export class Home {
-  // Illustrative project types, not client work.
-  readonly examples = [
+  // Situaciones habituales, ilustrativas: no son casos de clientes.
+  readonly problems = [
     {
-      type: 'web',
-      index: '01',
-      name: $localize`:@@home.examples.web:Web`,
-      need: $localize`:@@home.examples.web.need:Necesito una web`,
-      cta: $localize`:@@home.examples.web.cta:Consultar por una web`,
-      items: [
-        $localize`:@@home.examples.web.1:Sitio corporativo`,
-        $localize`:@@home.examples.web.2:Página para un servicio o lanzamiento`,
-        $localize`:@@home.examples.web.3:Web con reservas y formularios`,
-        $localize`:@@home.examples.web.4:Catálogo de productos`,
-        $localize`:@@home.examples.web.5:Rediseño de un sitio existente`,
-      ],
+      title: $localize`:@@home.problem1.title:Información repartida en planillas`,
+      answer: $localize`:@@home.problem1.answer:Un sistema propio que centraliza datos, permisos y reportes.`,
     },
     {
-      type: 'software',
-      index: '02',
-      name: $localize`:@@home.examples.software:Sistemas`,
-      need: $localize`:@@home.examples.software.need:Necesito un sistema`,
-      cta: $localize`:@@home.examples.software.cta:Consultar por un sistema`,
-      items: [
-        $localize`:@@home.examples.software.1:Gestión de pedidos y clientes`,
-        $localize`:@@home.examples.software.2:Portal para clientes o proveedores`,
-        $localize`:@@home.examples.software.3:Control de stock y depósitos`,
-        $localize`:@@home.examples.software.4:Herramienta interna para tu equipo`,
-        $localize`:@@home.examples.software.5:Panel de seguimiento de la operación`,
-      ],
+      title: $localize`:@@home.problem2.title:Sistemas que no comparten datos`,
+      answer: $localize`:@@home.problem2.answer:Integramos tu ERP, CRM, ecommerce y pagos para que la información viaje sola.`,
     },
     {
-      type: 'automatizacion',
-      index: '03',
-      name: $localize`:@@home.examples.automation:Automatización`,
-      need: $localize`:@@home.examples.automation.need:Quiero automatizar`,
-      cta: $localize`:@@home.examples.automation.cta:Consultar por automatización`,
-      items: [
-        $localize`:@@home.examples.automation.1:Pedidos de WhatsApp o email cargados al sistema`,
-        $localize`:@@home.examples.automation.2:Facturas y documentos leídos automáticamente`,
-        $localize`:@@home.examples.automation.3:Ventas sincronizadas con tu gestión`,
-        $localize`:@@home.examples.automation.4:Avisos automáticos a clientes`,
-        $localize`:@@home.examples.automation.5:Asistente con IA para consultas internas`,
-      ],
+      title: $localize`:@@home.problem3.title:Tareas manuales que se repiten`,
+      answer: $localize`:@@home.problem3.answer:Automatizamos los pasos repetitivos y sumamos IA solo donde aporta.`,
+    },
+    {
+      title: $localize`:@@home.problem4.title:Una herramienta que quedó chica`,
+      answer: $localize`:@@home.problem4.answer:Modernizamos o reemplazamos el software que ya no acompaña tu operación.`,
     },
   ];
 
   readonly principles = [
     {
-      title: $localize`:@@home.principle1.title:Hablás con quien construye.`,
-      text: $localize`:@@home.principle1.text:Trabajás en contacto directo con quien desarrolla la solución, sin intermediarios.`,
-      icon: 'M7 4a3 3 0 1 1 0 6a3 3 0 1 1 0-6M13 10a3 3 0 1 1 0 6a3 3 0 1 1 0-6M9.3 9.3l1.6 1.6',
-    },
-    {
-      title: $localize`:@@home.principle2.title:Alcance claro desde el inicio.`,
-      text: $localize`:@@home.principle2.text:Acordamos qué construir primero y explicamos cada decisión técnica en términos de tu negocio.`,
+      title: $localize`:@@home.principle2.title:Alcance claro antes de empezar`,
+      text: $localize`:@@home.principle2.text:Antes de escribir código acordamos qué se construye, en qué orden y qué vas a recibir.`,
       icon: 'M3 5h14M3 10h9M3 15h11',
     },
     {
-      title: $localize`:@@home.principle3.title:Código que se puede mantener.`,
-      text: $localize`:@@home.principle3.text:Arquitectura clara, pruebas y documentación para que el software pueda crecer con tu empresa.`,
-      icon: 'M7 5l-4 5 4 5M13 5l4 5-4 5',
+      title: $localize`:@@home.principle5.title:Avances que podés probar`,
+      text: $localize`:@@home.principle5.text:Trabajamos por etapas: en cada entrega revisás funcionalidad real, no presentaciones.`,
+      icon: 'M4 10.5l4 4 8-9',
     },
     {
-      title: $localize`:@@home.principle4.title:IA cuando aporta valor.`,
-      text: $localize`:@@home.principle4.text:Definimos qué datos puede usar y qué acciones necesitan aprobación humana.`,
-      icon: 'M4 9h12v8H4zM7 9V6a3 3 0 0 1 6 0v3',
+      title: $localize`:@@home.principle1.title:Hablás con quien construye`,
+      text: $localize`:@@home.principle1.text:Las decisiones técnicas las toma quien después escribe el código, sin intermediarios.`,
+      icon: 'M7 4a3 3 0 1 1 0 6a3 3 0 1 1 0-6M13 10a3 3 0 1 1 0 6a3 3 0 1 1 0-6M9.3 9.3l1.6 1.6',
+    },
+    {
+      title: $localize`:@@home.principle3.title:Software que se puede mantener`,
+      text: $localize`:@@home.principle3.text:Código documentado y ordenado, para que tu sistema pueda crecer con tu empresa.`,
+      icon: 'M7 5l-4 5 4 5M13 5l4 5-4 5',
+    },
+  ];
+
+  readonly faq = [
+    {
+      question: $localize`:@@home.faq1.q:¿Cuánto cuesta un proyecto?`,
+      answer: $localize`:@@home.faq1.a:Depende del alcance. Después de entender tu necesidad te enviamos una propuesta con alcance, etapas y costo, antes de empezar.`,
+    },
+    {
+      question: $localize`:@@home.faq2.q:¿Cuánto tarda?`,
+      answer: $localize`:@@home.faq2.a:Lo definimos en la propuesta. Trabajamos por etapas para que tengas una primera versión útil lo antes posible.`,
+    },
+    {
+      question: $localize`:@@home.faq3.q:¿Pueden trabajar con los sistemas que ya uso?`,
+      answer: $localize`:@@home.faq3.a:Cuando el sistema lo permite, nos conectamos por API, archivos o base de datos. Si algo no es viable, te lo decimos desde el inicio.`,
+    },
+    {
+      question: $localize`:@@home.faq4.q:¿Qué pasa después de la entrega?`,
+      answer: $localize`:@@home.faq4.a:Podemos acompañarte con mantenimiento, soporte y nuevas mejoras a medida que tu empresa lo necesite.`,
     },
   ];
 

@@ -113,7 +113,8 @@ assert.match(studio.querySelector('.blueprint figcaption').textContent, /Esquema
 assert.equal(studio.querySelectorAll('#proceso .steps li').length, 4);
 assert.deepEqual(
   [...home.querySelectorAll('.service-more')].map((a) => a.getAttribute('href')),
-  serviceIds.map((id) => `/servicios#${id}`),
+  // La home presenta primero el software; /servicios mantiene su propio orden.
+  ['software', 'automatizacion', 'web'].map((id) => `/servicios#${id}`),
 );
 assert.equal(home.querySelector('app-projects, #proyectos, app-project-card'), null);
 assert.ok(!home.body.textContent.includes('Portfolio en preparación'));
@@ -141,18 +142,19 @@ for (const archivo of await readdir(root)) {
       `Three.js (${archivo}) must not load with the initial HTML`,
     );
 }
-assert.match(home.querySelector('h1').textContent, /Software hecho\s+a medida/);
+assert.match(home.querySelector('h1').textContent, /Software a medida\s+que ordena tu operación/);
 assert.equal(home.querySelector('.hero .cta').getAttribute('href'), '/contacto');
 assert.deepEqual(
-  [...home.querySelectorAll('.needs a')].map((a) => a.getAttribute('href')),
-  ['/#web', '/#sistemas', '/#automatizacion'],
+  [...home.querySelectorAll('.capabilities a')].map((a) => a.getAttribute('href')),
+  ['/#sistemas', '/#automatizacion', '/#web'],
 );
 assert.equal(home.querySelectorAll('#servicios .service').length, 3);
 for (const service of ['Sistemas de gestión', 'Sitios corporativos', 'Integración entre sistemas'])
   assert.ok(home.querySelector('#servicios').textContent.includes(service));
-assert.equal(home.querySelectorAll('#soluciones .index-col').length, 3);
+assert.equal(home.querySelectorAll('#soluciones .problem').length, 4);
+assert.equal(home.querySelectorAll('#preguntas .faq-item').length, 4);
 assert.equal(home.querySelector('.closing a').getAttribute('href'), '/contacto');
-for (const id of ['inicio', 'servicios', 'soluciones', 'proceso', 'contacto'])
+for (const id of ['inicio', 'servicios', 'soluciones', 'proceso', 'preguntas', 'contacto'])
   assert.ok(home.getElementById(id));
 assert.equal(
   home.querySelector('app-blueprint, app-system-diagram, app-order-panel, .story-enhanced'),

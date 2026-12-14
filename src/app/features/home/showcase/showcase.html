@@ -3,24 +3,22 @@
     <div class="hero-copy">
       <p class="hero-eyebrow">
         <span class="signal" aria-hidden="true"></span
-        ><span i18n>ALANT — Software Engineering Studio</span>
+        ><span i18n="@@showcase.eyebrow">Software Engineering Studio</span>
       </p>
-      <h1 id="hero-title" i18n>
-        <span class="line"><span>Software hecho </span></span>
-        <span class="line"
-          ><span><span class="measure">a medida</span>.</span></span
-        >
+      <h1 id="hero-title" i18n="@@showcase.title">
+        Software a medida <span class="accent">que ordena tu operación.</span>
       </h1>
-      <p class="hero-lede" i18n>
-        Diseñamos y desarrollamos sitios web, sistemas de gestión y automatizaciones para empresas
-        que necesitan tecnología confiable, pensada para su forma de trabajar.
+      <p class="hero-lede" i18n="@@showcase.lede">
+        Diseñamos, desarrollamos e integramos sistemas para PyMEs y empresas medianas: herramientas
+        internas, integraciones entre plataformas y automatizaciones. Primero entendemos cómo
+        trabajás; después construimos.
       </p>
       <div class="hero-actions">
         <a class="cta" routerLink="/contacto"
           ><span i18n>Hablemos de tu proyecto</span><app-arrow
         /></a>
         <a class="cta-ghost" routerLink="/" fragment="servicios" i18n="@@showcase.seeServices"
-          >Ver servicios</a
+          >Explorar servicios</a
         >
       </div>
       <ul class="promises" aria-label="Cómo trabajamos" i18n-aria-label="@@showcase.promises">
@@ -35,25 +33,22 @@
     <div class="hero-art">
       <app-escultura />
     </div>
-    <div class="needs">
-      <p class="needs-label" id="needs-label" i18n>¿Qué necesitás?</p>
-      <ul aria-labelledby="needs-label">
-        @for (service of services; track service.id) {
-          <li>
-            <a routerLink="/" [fragment]="service.id">
-              <span class="needs-index">{{ service.index }}</span>
-              <span class="needs-text">
-                <span class="needs-name">{{ service.need }}</span>
-                <span class="needs-hint">{{ service.hint }}</span>
-              </span>
-              <app-arrow />
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
+    <ul class="capabilities" aria-label="Servicios" i18n-aria-label="@@showcase.capabilities">
+      @for (service of services; track service.id) {
+        <li>
+          <a routerLink="/" [fragment]="service.id">
+            <span class="cap-name">{{ service.index }} — {{ service.name }}</span>
+            <span class="cap-text">{{ service.summary }}</span>
+            <app-arrow />
+          </a>
+        </li>
+      }
+    </ul>
   </div>
 </section>
+
+<!-- La home inserta aquí «Problemas que resolvemos»: primero el problema, después los servicios. -->
+<ng-content />
 
 <section class="offer" id="servicios" aria-labelledby="services-title">
   <div class="wrap">
@@ -61,7 +56,7 @@
       <p class="kicker reveal" i18n="@@showcase.services.kicker">Servicios</p>
       <div>
         <h2 id="services-title" class="reveal" i18n="@@showcase.services.heading">
-          Tres maneras de poner la tecnología a trabajar para tu empresa.
+          Tres formas de poner la tecnología a trabajar para tu empresa.
         </h2>
         <p class="section-lede reveal" i18n="@@showcase.services.lede">
           Cada proyecto empieza por entender tu operación. Después elegimos la herramienta correcta.
@@ -110,7 +105,6 @@
                 </li>
               }
             </ul>
-            <p class="service-ideal"><strong i18n>Ideal si</strong> {{ service.ideal }}</p>
             <div class="service-actions">
               <a
                 class="service-link"

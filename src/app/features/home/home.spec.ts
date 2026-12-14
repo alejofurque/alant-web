@@ -10,32 +10,34 @@ describe('Homepage navigation and contact', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelectorAll('h1').length).toBe(1);
-    expect(page.querySelector('h1')?.textContent).toMatch(/Software hecho\s+a medida/);
+    expect(page.querySelector('h1')?.textContent).toMatch(
+      /Software a medida\s+que ordena tu operación/,
+    );
     for (const link of page.querySelectorAll<HTMLAnchorElement>('a[href^="/#"]')) {
       expect(page.querySelector(new URL(link.href).hash)).not.toBeNull();
     }
     expect(
       [...page.querySelectorAll('.service-more')].map((link) => link.getAttribute('href')),
-    ).toEqual(['/servicios#web', '/servicios#software', '/servicios#automatizacion']);
+    ).toEqual(['/servicios#software', '/servicios#automatizacion', '/servicios#web']);
     expect(page.querySelector('a[href^="mailto:"]')).toBeNull();
     expect(page.querySelector('.hero .cta')?.getAttribute('href')).toBe('/contacto');
     expect(page.querySelector('.closing a')?.getAttribute('href')).toBe('/contacto');
 
-    // Every visitor finds their need in the first viewport and its own service section.
-    const needs = [...page.querySelectorAll<HTMLAnchorElement>('.needs a')];
+    // The hero strip leads each visitor to its own service card, software first.
+    const needs = [...page.querySelectorAll<HTMLAnchorElement>('.capabilities a')];
     expect(needs.map((a) => a.getAttribute('href'))).toEqual([
-      '/#web',
       '/#sistemas',
       '/#automatizacion',
+      '/#web',
     ]);
     expect(page.querySelectorAll('.service').length).toBe(3);
     const contactTypes = [...page.querySelectorAll('.service-link')].map((a) =>
       a.getAttribute('href'),
     );
     expect(contactTypes).toEqual([
-      '/contacto?tipo=web',
       '/contacto?tipo=software',
       '/contacto?tipo=automatizacion',
+      '/contacto?tipo=web',
     ]);
 
     // Service images are decorative (the card text describes them) and never imply working controls.
@@ -47,7 +49,12 @@ describe('Homepage navigation and contact', () => {
     }
     expect(page.querySelector('.hero .cta-ghost')?.getAttribute('href')).toBe('/#servicios');
 
-    for (const id of ['inicio', 'servicios', 'soluciones', 'proceso', 'contacto'])
+    // Problems and FAQ answer the first questions before the contact panel.
+    expect(page.querySelectorAll('.problem').length).toBe(4);
+    expect(page.querySelectorAll('.faq-item dt').length).toBe(4);
+    expect(page.querySelector('.closing .cta-line')?.getAttribute('href')).toBe('/#proceso');
+
+    for (const id of ['inicio', 'servicios', 'soluciones', 'proceso', 'preguntas', 'contacto'])
       expect(page.querySelector(`#${id}`)).not.toBeNull();
     expect(page.querySelector('app-projects, #proyectos, app-project-card')).toBeNull();
   });

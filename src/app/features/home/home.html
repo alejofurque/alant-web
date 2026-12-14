@@ -1,66 +1,55 @@
-<app-showcase />
-
-<section class="index" id="soluciones" aria-labelledby="index-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker reveal" i18n>Qué podemos construir</p>
-      <div>
-        <h2 id="index-title" class="reveal" i18n>
-          Desde una página profesional hasta la plataforma que ordena tu operación.
-        </h2>
-        <p class="section-lede reveal" i18n>
-          Algunos proyectos habituales. Si lo que necesitás no está en la lista, contanos: partimos
-          de tu problema, no de un catálogo.
-        </p>
-      </div>
-    </div>
-    <div class="index-grid">
-      @for (group of examples; track group.type) {
-        <div class="index-col reveal">
-          <h3>
-            <span>{{ group.index }}</span
-            >{{ group.name }}
-          </h3>
-          <ul>
-            @for (item of group.items; track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-          <a routerLink="/contacto" [queryParams]="{ tipo: group.type }"
-            ><span>{{ group.cta }}</span
-            ><app-arrow
-          /></a>
+<app-showcase>
+  <section class="problems" id="soluciones" aria-labelledby="problems-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal" i18n="@@home.problems.kicker">Problemas que resolvemos</p>
+        <div>
+          <h2 id="problems-title" class="reveal" i18n="@@home.problems.heading">
+            Cuando la operación crece, las planillas y los procesos manuales dejan de alcanzar.
+          </h2>
+          <p class="section-lede reveal" i18n="@@home.problems.lede">
+            Ejemplos habituales. Si el tuyo no está, contanos: partimos de tu problema, no de un
+            catálogo.
+          </p>
         </div>
-      }
+      </div>
+      <ul class="problem-grid">
+        @for (problem of problems; track problem.title) {
+          <li class="problem reveal">
+            <p class="problem-tag">
+              {{ '0' + ($index + 1) }} · <span i18n="@@home.problems.tag">Problema</span>
+            </p>
+            <h3>{{ problem.title }}</h3>
+            <p class="problem-tag problem-answer" i18n="@@home.problems.answer">Qué hacemos</p>
+            <p>{{ problem.answer }}</p>
+          </li>
+        }
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
+</app-showcase>
 
 <app-process-steps />
 
 <section class="principles" aria-labelledby="principles-title">
-  <div class="wrap principles-grid">
-    <div class="principles-head">
+  <div class="wrap">
+    <div class="section-head">
       <p class="kicker reveal" i18n>Por qué ALANT</p>
-      <h2 id="principles-title" class="reveal" i18n>
-        Criterio de ingeniería.<br /><span>Cercanía para construir.</span>
-      </h2>
-      <p class="principles-lede reveal" i18n="@@home.principles.lede">
-        Trabajamos cerca de tu equipo: las decisiones técnicas las toma quien después escribe el
-        código.
-      </p>
-      <a class="text-cta reveal" routerLink="/estudio"
-        ><span i18n>Conocé el estudio</span><app-arrow
-      /></a>
+      <div>
+        <h2 id="principles-title" class="reveal" i18n="@@home.principles.heading">
+          Lo que podés esperar de trabajar con nosotros.
+        </h2>
+        <a class="text-cta reveal" routerLink="/estudio"
+          ><span i18n>Conocé el estudio</span><app-arrow
+        /></a>
+      </div>
     </div>
     <ul class="principles-list">
       @for (principle of principles; track principle.title) {
         <li class="principle reveal">
-          <span class="principle-top">
-            <span class="principle-icon" aria-hidden="true"
-              ><svg viewBox="0 0 20 20"><path [attr.d]="principle.icon" /></svg></span
-            ><span class="principle-no">{{ '0' + ($index + 1) }}</span>
-          </span>
+          <span class="principle-icon" aria-hidden="true"
+            ><svg viewBox="0 0 20 20"><path [attr.d]="principle.icon" /></svg
+          ></span>
           <h3>{{ principle.title }}</h3>
           <p>{{ principle.text }}</p>
         </li>
@@ -69,28 +58,48 @@
   </div>
 </section>
 
+<section class="faq" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <p class="kicker reveal" i18n="@@home.faq.kicker">Preguntas frecuentes</p>
+      <h2 id="faq-title" class="reveal" i18n="@@home.faq.heading">
+        Antes de la primera conversación.
+      </h2>
+      <p class="faq-lede reveal" i18n="@@home.faq.lede">
+        Respuestas cortas a lo que suelen preguntar las empresas antes de empezar.
+      </p>
+    </div>
+    <dl class="faq-list">
+      @for (item of faq; track item.question) {
+        <div class="faq-item reveal">
+          <dt>{{ item.question }}</dt>
+          <dd>{{ item.answer }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
 <section class="closing" id="contacto" aria-labelledby="closing-title">
   <div class="wrap">
     <div class="closing-inner">
-      <p class="kicker" i18n>Empecemos por una conversación</p>
-      <h2 id="closing-title" i18n>¿Qué necesitás<br /><span class="measure">construir</span>?</h2>
-      <div class="closing-side">
-        <p class="closing-lede" i18n>
-          Contanos tu idea o el problema que querés resolver. Revisamos tu consulta y coordinamos
-          una primera conversación.
+      <div class="closing-copy">
+        <p class="kicker" i18n="@@home.closing.kicker">Contacto</p>
+        <h2 id="closing-title" i18n="@@home.closing.heading">
+          Conversemos sobre lo que necesitás construir.
+        </h2>
+        <p class="closing-lede" i18n="@@home.closing.lede">
+          Contanos el problema en pocas líneas. Te respondemos con preguntas concretas o una
+          propuesta de próximos pasos.
         </p>
+      </div>
+      <div class="closing-actions">
         <a class="cta-solid" routerLink="/contacto"
           ><span i18n>Hablemos de tu proyecto</span><app-arrow
         /></a>
-        <ul class="quick" aria-label="Consultas frecuentes" i18n-aria-label>
-          @for (group of examples; track group.type) {
-            <li>
-              <a routerLink="/contacto" [queryParams]="{ tipo: group.type }"
-                >{{ group.need }}<app-arrow
-              /></a>
-            </li>
-          }
-        </ul>
+        <a class="cta-line" routerLink="/" fragment="proceso" i18n="@@home.closing.process"
+          >Ver cómo trabajamos</a
+        >
       </div>
     </div>
   </div>

@@ -518,420 +518,378 @@
         <source>Con alcance, etapas y prioridades, antes de escribir código.</source>
       </segment>
     </unit>
-    <unit id="2330187036884974648">
+    <unit id="home.problems.kicker">
       <notes>
-        <note category="location">src/app/features/home/home.html:6,7</note>
+        <note category="location">src/app/features/home/home.html:5,7</note>
       </notes>
       <segment>
-        <source>Qué podemos construir</source>
+        <source>Problemas que resolvemos</source>
       </segment>
     </unit>
-    <unit id="6448888710745961281">
+    <unit id="home.problems.heading">
       <notes>
-        <note category="location">src/app/features/home/home.html:9,10</note>
+        <note category="location">src/app/features/home/home.html:8,10</note>
       </notes>
       <segment>
-        <source> Desde una página profesional hasta la plataforma que ordena tu operación. </source>
+        <source> Cuando la operación crece, las planillas y los procesos manuales dejan de alcanzar. </source>
       </segment>
     </unit>
-    <unit id="4622989517834159708">
+    <unit id="home.problems.lede">
       <notes>
-        <note category="location">src/app/features/home/home.html:12,13</note>
+        <note category="location">src/app/features/home/home.html:11,13</note>
       </notes>
       <segment>
-        <source> Algunos proyectos habituales. Si lo que necesitás no está en la lista, contanos: partimos de tu problema, no de un catálogo. </source>
+        <source> Ejemplos habituales. Si el tuyo no está, contanos: partimos de tu problema, no de un catálogo. </source>
+      </segment>
+    </unit>
+    <unit id="home.problems.tag">
+      <notes>
+        <note category="location">src/app/features/home/home.html:20,22</note>
+      </notes>
+      <segment>
+        <source>Problema</source>
+      </segment>
+    </unit>
+    <unit id="home.problems.answer">
+      <notes>
+        <note category="location">src/app/features/home/home.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Qué hacemos</source>
       </segment>
     </unit>
     <unit id="4122542590564535715">
       <notes>
-        <note category="location">src/app/features/home/home.html:44,45</note>
+        <note category="location">src/app/features/home/home.html:37,38</note>
       </notes>
       <segment>
         <source>Por qué ALANT</source>
       </segment>
     </unit>
-    <unit id="2488672425680549793">
+    <unit id="home.principles.heading">
       <notes>
-        <note category="location">src/app/features/home/home.html:46,48</note>
+        <note category="location">src/app/features/home/home.html:40,42</note>
       </notes>
       <segment>
-        <source> Criterio de ingeniería.<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/><pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Cercanía para construir.</pc></source>
-      </segment>
-    </unit>
-    <unit id="home.principles.lede">
-      <notes>
-        <note category="location">src/app/features/home/home.html:49,52</note>
-      </notes>
-      <segment>
-        <source> Trabajamos cerca de tu equipo: las decisiones técnicas las toma quien después escribe el código. </source>
+        <source> Lo que podés esperar de trabajar con nosotros. </source>
       </segment>
     </unit>
     <unit id="7478338482657575358">
       <notes>
-        <note category="location">src/app/features/home/home.html:53</note>
+        <note category="location">src/app/features/home/home.html:43</note>
       </notes>
       <segment>
         <source>Conocé el estudio</source>
       </segment>
     </unit>
-    <unit id="4070730867027021062">
+    <unit id="home.faq.kicker">
       <notes>
-        <note category="location">src/app/features/home/home.html:75,76</note>
+        <note category="location">src/app/features/home/home.html:64,65</note>
       </notes>
       <segment>
-        <source>Empecemos por una conversación</source>
+        <source>Preguntas frecuentes</source>
       </segment>
     </unit>
-    <unit id="4488890489293120885">
+    <unit id="home.faq.heading">
       <notes>
-        <note category="location">src/app/features/home/home.html:76,77</note>
+        <note category="location">src/app/features/home/home.html:66,68</note>
       </notes>
       <segment>
-        <source>¿Qué necesitás<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/><pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;measure&quot;&gt;" dispEnd="&lt;/span&gt;">construir</pc>?</source>
+        <source> Antes de la primera conversación. </source>
       </segment>
     </unit>
-    <unit id="8285443766161282867">
+    <unit id="home.faq.lede">
       <notes>
-        <note category="location">src/app/features/home/home.html:79,80</note>
+        <note category="location">src/app/features/home/home.html:69,71</note>
       </notes>
       <segment>
-        <source> Contanos tu idea o el problema que querés resolver. Revisamos tu consulta y coordinamos una primera conversación. </source>
+        <source> Respuestas cortas a lo que suelen preguntar las empresas antes de empezar. </source>
+      </segment>
+    </unit>
+    <unit id="home.closing.kicker">
+      <notes>
+        <note category="location">src/app/features/home/home.html:87,88</note>
+      </notes>
+      <segment>
+        <source>Contacto</source>
+      </segment>
+    </unit>
+    <unit id="home.closing.heading">
+      <notes>
+        <note category="location">src/app/features/home/home.html:89,91</note>
+      </notes>
+      <segment>
+        <source> Conversemos sobre lo que necesitás construir. </source>
+      </segment>
+    </unit>
+    <unit id="home.closing.lede">
+      <notes>
+        <note category="location">src/app/features/home/home.html:92,94</note>
+      </notes>
+      <segment>
+        <source> Contanos el problema en pocas líneas. Te respondemos con preguntas concretas o una propuesta de próximos pasos. </source>
       </segment>
     </unit>
     <unit id="4336822249904651092">
       <notes>
-        <note category="location">src/app/features/home/home.html:83</note>
-        <note category="location">src/app/features/home/showcase/showcase.html:20</note>
+        <note category="location">src/app/features/home/home.html:98</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:18</note>
       </notes>
       <segment>
         <source>Hablemos de tu proyecto</source>
       </segment>
     </unit>
-    <unit id="7070991492670344414">
+    <unit id="home.closing.process">
       <notes>
-        <note category="location">src/app/features/home/home.html:85</note>
+        <note category="location">src/app/features/home/home.html:101,104</note>
       </notes>
       <segment>
-        <source>Consultas frecuentes</source>
+        <source>Ver cómo trabajamos</source>
       </segment>
     </unit>
-    <unit id="home.examples.web">
+    <unit id="home.problem1.title">
       <notes>
-        <note category="location">src/app/features/home/home.ts:21</note>
+        <note category="location">src/app/features/home/home.ts:19</note>
       </notes>
       <segment>
-        <source>Web</source>
+        <source>Información repartida en planillas</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.need">
+    <unit id="home.problem1.answer">
       <notes>
-        <note category="location">src/app/features/home/home.ts:22</note>
+        <note category="location">src/app/features/home/home.ts:20</note>
       </notes>
       <segment>
-        <source>Necesito una web</source>
+        <source>Un sistema propio que centraliza datos, permisos y reportes.</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.cta">
+    <unit id="home.problem2.title">
       <notes>
         <note category="location">src/app/features/home/home.ts:23</note>
-        <note category="location">src/app/features/services/services.data.ts:41</note>
       </notes>
       <segment>
-        <source>Consultar por una web</source>
+        <source>Sistemas que no comparten datos</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.1">
+    <unit id="home.problem2.answer">
       <notes>
-        <note category="location">src/app/features/home/home.ts:25</note>
+        <note category="location">src/app/features/home/home.ts:24</note>
       </notes>
       <segment>
-        <source>Sitio corporativo</source>
+        <source>Integramos tu ERP, CRM, ecommerce y pagos para que la información viaje sola.</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.2">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:26</note>
-      </notes>
-      <segment>
-        <source>Página para un servicio o lanzamiento</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.web.3">
+    <unit id="home.problem3.title">
       <notes>
         <note category="location">src/app/features/home/home.ts:27</note>
       </notes>
       <segment>
-        <source>Web con reservas y formularios</source>
+        <source>Tareas manuales que se repiten</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.4">
+    <unit id="home.problem3.answer">
       <notes>
         <note category="location">src/app/features/home/home.ts:28</note>
       </notes>
       <segment>
-        <source>Catálogo de productos</source>
+        <source>Automatizamos los pasos repetitivos y sumamos IA solo donde aporta.</source>
       </segment>
     </unit>
-    <unit id="home.examples.web.5">
+    <unit id="home.problem4.title">
       <notes>
-        <note category="location">src/app/features/home/home.ts:29</note>
+        <note category="location">src/app/features/home/home.ts:31</note>
       </notes>
       <segment>
-        <source>Rediseño de un sitio existente</source>
+        <source>Una herramienta que quedó chica</source>
       </segment>
     </unit>
-    <unit id="home.examples.software">
+    <unit id="home.problem4.answer">
       <notes>
-        <note category="location">src/app/features/home/home.ts:35</note>
+        <note category="location">src/app/features/home/home.ts:32</note>
       </notes>
       <segment>
-        <source>Sistemas</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.need">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:36</note>
-      </notes>
-      <segment>
-        <source>Necesito un sistema</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.cta">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:37</note>
-        <note category="location">src/app/features/services/services.data.ts:62</note>
-      </notes>
-      <segment>
-        <source>Consultar por un sistema</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.1">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:39</note>
-      </notes>
-      <segment>
-        <source>Gestión de pedidos y clientes</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.2">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:40</note>
-      </notes>
-      <segment>
-        <source>Portal para clientes o proveedores</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.3">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:41</note>
-      </notes>
-      <segment>
-        <source>Control de stock y depósitos</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.4">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:42</note>
-      </notes>
-      <segment>
-        <source>Herramienta interna para tu equipo</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.software.5">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:43</note>
-      </notes>
-      <segment>
-        <source>Panel de seguimiento de la operación</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:49</note>
-      </notes>
-      <segment>
-        <source>Automatización</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.need">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:50</note>
-      </notes>
-      <segment>
-        <source>Quiero automatizar</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.cta">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:51</note>
-        <note category="location">src/app/features/services/services.data.ts:83</note>
-      </notes>
-      <segment>
-        <source>Consultar por automatización</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.1">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:53</note>
-      </notes>
-      <segment>
-        <source>Pedidos de WhatsApp o email cargados al sistema</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.2">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:54</note>
-      </notes>
-      <segment>
-        <source>Facturas y documentos leídos automáticamente</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.3">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:55</note>
-      </notes>
-      <segment>
-        <source>Ventas sincronizadas con tu gestión</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.4">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:56</note>
-      </notes>
-      <segment>
-        <source>Avisos automáticos a clientes</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.automation.5">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:57</note>
-      </notes>
-      <segment>
-        <source>Asistente con IA para consultas internas</source>
-      </segment>
-    </unit>
-    <unit id="home.principle1.title">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:64</note>
-      </notes>
-      <segment>
-        <source>Hablás con quien construye.</source>
-      </segment>
-    </unit>
-    <unit id="home.principle1.text">
-      <notes>
-        <note category="location">src/app/features/home/home.ts:65</note>
-      </notes>
-      <segment>
-        <source>Trabajás en contacto directo con quien desarrolla la solución, sin intermediarios.</source>
+        <source>Modernizamos o reemplazamos el software que ya no acompaña tu operación.</source>
       </segment>
     </unit>
     <unit id="home.principle2.title">
       <notes>
-        <note category="location">src/app/features/home/home.ts:69</note>
+        <note category="location">src/app/features/home/home.ts:38</note>
       </notes>
       <segment>
-        <source>Alcance claro desde el inicio.</source>
+        <source>Alcance claro antes de empezar</source>
       </segment>
     </unit>
     <unit id="home.principle2.text">
       <notes>
-        <note category="location">src/app/features/home/home.ts:70</note>
+        <note category="location">src/app/features/home/home.ts:39</note>
       </notes>
       <segment>
-        <source>Acordamos qué construir primero y explicamos cada decisión técnica en términos de tu negocio.</source>
+        <source>Antes de escribir código acordamos qué se construye, en qué orden y qué vas a recibir.</source>
+      </segment>
+    </unit>
+    <unit id="home.principle5.title">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:43</note>
+      </notes>
+      <segment>
+        <source>Avances que podés probar</source>
+      </segment>
+    </unit>
+    <unit id="home.principle5.text">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:44</note>
+      </notes>
+      <segment>
+        <source>Trabajamos por etapas: en cada entrega revisás funcionalidad real, no presentaciones.</source>
+      </segment>
+    </unit>
+    <unit id="home.principle1.title">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:48</note>
+      </notes>
+      <segment>
+        <source>Hablás con quien construye</source>
+      </segment>
+    </unit>
+    <unit id="home.principle1.text">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:49</note>
+      </notes>
+      <segment>
+        <source>Las decisiones técnicas las toma quien después escribe el código, sin intermediarios.</source>
       </segment>
     </unit>
     <unit id="home.principle3.title">
       <notes>
-        <note category="location">src/app/features/home/home.ts:74</note>
+        <note category="location">src/app/features/home/home.ts:53</note>
       </notes>
       <segment>
-        <source>Código que se puede mantener.</source>
+        <source>Software que se puede mantener</source>
       </segment>
     </unit>
     <unit id="home.principle3.text">
       <notes>
-        <note category="location">src/app/features/home/home.ts:75</note>
+        <note category="location">src/app/features/home/home.ts:54</note>
       </notes>
       <segment>
-        <source>Arquitectura clara, pruebas y documentación para que el software pueda crecer con tu empresa.</source>
+        <source>Código documentado y ordenado, para que tu sistema pueda crecer con tu empresa.</source>
       </segment>
     </unit>
-    <unit id="home.principle4.title">
+    <unit id="home.faq1.q">
       <notes>
-        <note category="location">src/app/features/home/home.ts:79</note>
+        <note category="location">src/app/features/home/home.ts:61</note>
       </notes>
       <segment>
-        <source>IA cuando aporta valor.</source>
+        <source>¿Cuánto cuesta un proyecto?</source>
       </segment>
     </unit>
-    <unit id="home.principle4.text">
+    <unit id="home.faq1.a">
       <notes>
-        <note category="location">src/app/features/home/home.ts:80</note>
+        <note category="location">src/app/features/home/home.ts:62</note>
       </notes>
       <segment>
-        <source>Definimos qué datos puede usar y qué acciones necesitan aprobación humana.</source>
+        <source>Depende del alcance. Después de entender tu necesidad te enviamos una propuesta con alcance, etapas y costo, antes de empezar.</source>
       </segment>
     </unit>
-    <unit id="4568882582099300478">
+    <unit id="home.faq2.q">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:6,7</note>
+        <note category="location">src/app/features/home/home.ts:65</note>
       </notes>
       <segment>
-        <source>ALANT — Software Engineering Studio</source>
+        <source>¿Cuánto tarda?</source>
       </segment>
     </unit>
-    <unit id="7240483040827959326">
+    <unit id="home.faq2.a">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:9,14</note>
+        <note category="location">src/app/features/home/home.ts:66</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;line&quot;
-          &gt;" dispEnd="&lt;/span
-        &gt;"><pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span
-        &gt;">Software hecho </pc></pc><pc id="2" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;line&quot;
-          &gt;" dispEnd="&lt;/span
-        &gt;"><pc id="3" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span
-        &gt;"><pc id="4" equivStart="START_TAG_SPAN_2" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;measure&quot;&gt;" dispEnd="&lt;/span
-        &gt;">a medida</pc>.</pc></pc></source>
+        <source>Lo definimos en la propuesta. Trabajamos por etapas para que tengas una primera versión útil lo antes posible.</source>
       </segment>
     </unit>
-    <unit id="583908590059723271">
+    <unit id="home.faq3.q">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:15,16</note>
+        <note category="location">src/app/features/home/home.ts:69</note>
       </notes>
       <segment>
-        <source> Diseñamos y desarrollamos sitios web, sistemas de gestión y automatizaciones para empresas que necesitan tecnología confiable, pensada para su forma de trabajar. </source>
+        <source>¿Pueden trabajar con los sistemas que ya uso?</source>
+      </segment>
+    </unit>
+    <unit id="home.faq3.a">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:70</note>
+      </notes>
+      <segment>
+        <source>Cuando el sistema lo permite, nos conectamos por API, archivos o base de datos. Si algo no es viable, te lo decimos desde el inicio.</source>
+      </segment>
+    </unit>
+    <unit id="home.faq4.q">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:73</note>
+      </notes>
+      <segment>
+        <source>¿Qué pasa después de la entrega?</source>
+      </segment>
+    </unit>
+    <unit id="home.faq4.a">
+      <notes>
+        <note category="location">src/app/features/home/home.ts:74</note>
+      </notes>
+      <segment>
+        <source>Podemos acompañarte con mantenimiento, soporte y nuevas mejoras a medida que tu empresa lo necesite.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.eyebrow">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.html:6,8</note>
+      </notes>
+      <segment>
+        <source>Software Engineering Studio</source>
+      </segment>
+    </unit>
+    <unit id="showcase.title">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.html:9,11</note>
+      </notes>
+      <segment>
+        <source> Software a medida <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;accent&quot;&gt;" dispEnd="&lt;/span&gt;">que ordena tu operación.</pc></source>
+      </segment>
+    </unit>
+    <unit id="showcase.lede">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.html:12,15</note>
+      </notes>
+      <segment>
+        <source> Diseñamos, desarrollamos e integramos sistemas para PyMEs y empresas medianas: herramientas internas, integraciones entre plataformas y automatizaciones. Primero entendemos cómo trabajás; después construimos. </source>
       </segment>
     </unit>
     <unit id="showcase.seeServices">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:23,26</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:21,24</note>
       </notes>
       <segment>
-        <source>Ver servicios</source>
+        <source>Explorar servicios</source>
       </segment>
     </unit>
     <unit id="showcase.promises">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:26</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:24</note>
       </notes>
       <segment>
         <source>Cómo trabajamos</source>
       </segment>
     </unit>
-    <unit id="2446861459872661978">
+    <unit id="showcase.capabilities">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:39,40</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:36</note>
       </notes>
       <segment>
-        <source>¿Qué necesitás?</source>
+        <source>Servicios</source>
       </segment>
     </unit>
     <unit id="showcase.services.kicker">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:61,63</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:56,58</note>
       </notes>
       <segment>
         <source>Servicios</source>
@@ -939,34 +897,34 @@
     </unit>
     <unit id="showcase.services.heading">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:64,66</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:59,61</note>
       </notes>
       <segment>
-        <source> Tres maneras de poner la tecnología a trabajar para tu empresa. </source>
+        <source> Tres formas de poner la tecnología a trabajar para tu empresa. </source>
       </segment>
     </unit>
     <unit id="showcase.services.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:67,70</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:62,65</note>
       </notes>
       <segment>
         <source> Cada proyecto empieza por entender tu operación. Después elegimos la herramienta correcta. </source>
       </segment>
     </unit>
-    <unit id="5043134966263440425">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:113</note>
-      </notes>
-      <segment>
-        <source>Ideal si</source>
-      </segment>
-    </unit>
     <unit id="6859092886471764663">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:123,124</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:117,118</note>
       </notes>
       <segment>
         <source>Ver en detalle</source>
+      </segment>
+    </unit>
+    <unit id="showcase.promise2">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:29</note>
+      </notes>
+      <segment>
+        <source>Alcance claro antes de programar</source>
       </segment>
     </unit>
     <unit id="showcase.promise1">
@@ -977,142 +935,34 @@
         <source>Hablás con quien construye</source>
       </segment>
     </unit>
-    <unit id="showcase.promise2">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:31</note>
-      </notes>
-      <segment>
-        <source>Alcance claro antes de programar</source>
-      </segment>
-    </unit>
     <unit id="showcase.promise3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:32</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:31</note>
       </notes>
       <segment>
         <source>Código documentado y mantenible</source>
       </segment>
     </unit>
-    <unit id="showcase.web.need">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:41</note>
-      </notes>
-      <segment>
-        <source>Una web profesional</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.hint">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
-        <note category="location">src/app/features/services/services.data.ts:27</note>
-      </notes>
-      <segment>
-        <source>Sitios y páginas</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.name">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:43</note>
-        <note category="location">src/app/features/services/services.data.ts:26</note>
-      </notes>
-      <segment>
-        <source>Desarrollo web</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.title">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:44</note>
-      </notes>
-      <segment>
-        <source>Una web a la altura de tu empresa.</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.lede">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:45</note>
-      </notes>
-      <segment>
-        <source>Sitios corporativos y páginas profesionales que explican con claridad qué hacés, transmiten confianza y facilitan que te contacten. Rápidos, accesibles y preparados para buscadores.</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.item1">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:47</note>
-        <note category="location">src/app/features/services/services.data.ts:34</note>
-      </notes>
-      <segment>
-        <source>Sitios corporativos</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.item2">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:48</note>
-      </notes>
-      <segment>
-        <source>Páginas para un servicio o lanzamiento</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.item3">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:49</note>
-      </notes>
-      <segment>
-        <source>Formularios, reservas y consultas</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.item4">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:50</note>
-      </notes>
-      <segment>
-        <source>Funciones comerciales a medida</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.ideal">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:52</note>
-      </notes>
-      <segment>
-        <source>necesitás tu primera web profesional o renovar una que ya no representa a tu empresa.</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.cta">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:53</note>
-      </notes>
-      <segment>
-        <source>Quiero una web profesional</source>
-      </segment>
-    </unit>
-    <unit id="showcase.system.need">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:60</note>
-      </notes>
-      <segment>
-        <source>Un sistema a medida</source>
-      </segment>
-    </unit>
-    <unit id="showcase.system.hint">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:61</note>
-        <note category="location">src/app/features/services/services.data.ts:48</note>
-      </notes>
-      <segment>
-        <source>Gestión y plataformas</source>
-      </segment>
-    </unit>
     <unit id="showcase.system.name">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:62</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:41</note>
         <note category="location">src/app/features/services/services.data.ts:47</note>
       </notes>
       <segment>
         <source>Software a medida</source>
       </segment>
     </unit>
+    <unit id="showcase.system.summary">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
+      </notes>
+      <segment>
+        <source>Sistemas de gestión, portales y herramientas internas para tu operación.</source>
+      </segment>
+    </unit>
     <unit id="showcase.system.title">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:63</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:43</note>
       </notes>
       <segment>
         <source>Un sistema propio, pensado para cómo trabajás.</source>
@@ -1120,15 +970,15 @@
     </unit>
     <unit id="showcase.system.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:64</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:44</note>
       </notes>
       <segment>
-        <source>Sistemas de gestión, portales y herramientas internas que reemplazan planillas dispersas, ordenan la información y le dan a tu equipo un solo lugar para trabajar.</source>
+        <source>Sistemas de gestión, portales y herramientas internas que reemplazan planillas dispersas y le dan a tu equipo un solo lugar para trabajar.</source>
       </segment>
     </unit>
     <unit id="showcase.system.item1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:66</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:46</note>
       </notes>
       <segment>
         <source>Sistemas de gestión</source>
@@ -1136,72 +986,47 @@
     </unit>
     <unit id="showcase.system.item2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:67</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:47</note>
       </notes>
       <segment>
         <source>Portales para clientes y proveedores</source>
       </segment>
     </unit>
-    <unit id="showcase.system.item3">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:68</note>
-      </notes>
-      <segment>
-        <source>Herramientas internas con permisos por rol</source>
-      </segment>
-    </unit>
     <unit id="showcase.system.item4">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:69</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:48</note>
       </notes>
       <segment>
         <source>Paneles de seguimiento y productos digitales</source>
       </segment>
     </unit>
-    <unit id="showcase.system.ideal">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:71</note>
-      </notes>
-      <segment>
-        <source>tu operación ya no entra en planillas o un software genérico te obliga a trabajar a su manera.</source>
-      </segment>
-    </unit>
     <unit id="showcase.system.cta">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:72</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:50</note>
       </notes>
       <segment>
         <source>Quiero un sistema a medida</source>
       </segment>
     </unit>
-    <unit id="showcase.flow.need">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:79</note>
-      </notes>
-      <segment>
-        <source>Automatizar tareas</source>
-      </segment>
-    </unit>
-    <unit id="showcase.flow.hint">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:80</note>
-        <note category="location">src/app/features/services/services.data.ts:69</note>
-      </notes>
-      <segment>
-        <source>Integraciones e IA</source>
-      </segment>
-    </unit>
     <unit id="showcase.flow.name">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:81</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:57</note>
       </notes>
       <segment>
-        <source>Automatización, integraciones e IA</source>
+        <source>Integraciones y automatización</source>
+      </segment>
+    </unit>
+    <unit id="showcase.flow.summary">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:58</note>
+      </notes>
+      <segment>
+        <source>ERP, CRM, ecommerce, pagos y WhatsApp conectados, con IA donde aporta.</source>
       </segment>
     </unit>
     <unit id="showcase.flow.title">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:82</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:59</note>
       </notes>
       <segment>
         <source>Que las tareas repetitivas se hagan solas.</source>
@@ -1209,15 +1034,15 @@
     </unit>
     <unit id="showcase.flow.lede">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:83</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:60</note>
       </notes>
       <segment>
-        <source>Conectamos las herramientas que ya usás —ventas, gestión, pagos, email o WhatsApp— y automatizamos los pasos que hoy se hacen a mano. Sumamos inteligencia artificial cuando aporta un beneficio real, con control humano donde importa.</source>
+        <source>Conectamos las herramientas que ya usás y automatizamos los pasos manuales. Sumamos inteligencia artificial cuando aporta un beneficio real, con control humano donde importa.</source>
       </segment>
     </unit>
     <unit id="showcase.flow.item1">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:85</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:62</note>
       </notes>
       <segment>
         <source>Integración entre sistemas y plataformas</source>
@@ -1225,7 +1050,7 @@
     </unit>
     <unit id="showcase.flow.item2">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:86</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:63</note>
       </notes>
       <segment>
         <source>Flujos de pedidos, documentos y mensajes</source>
@@ -1233,34 +1058,84 @@
     </unit>
     <unit id="showcase.flow.item3">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:87</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:64</note>
       </notes>
       <segment>
         <source>Asistentes con IA sobre información autorizada</source>
       </segment>
     </unit>
-    <unit id="showcase.flow.item4">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:88</note>
-      </notes>
-      <segment>
-        <source>Avisos y reportes automáticos</source>
-      </segment>
-    </unit>
-    <unit id="showcase.flow.ideal">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:90</note>
-      </notes>
-      <segment>
-        <source>tu equipo carga los mismos datos en varios lugares o responde siempre las mismas consultas.</source>
-      </segment>
-    </unit>
     <unit id="showcase.flow.cta">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:91</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:66</note>
       </notes>
       <segment>
         <source>Quiero automatizar procesos</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.name">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:73</note>
+        <note category="location">src/app/features/services/services.data.ts:26</note>
+      </notes>
+      <segment>
+        <source>Desarrollo web</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.summary">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:74</note>
+      </notes>
+      <segment>
+        <source>Sitios corporativos claros, rápidos y preparados para buscadores.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.title">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:75</note>
+      </notes>
+      <segment>
+        <source>Una web a la altura de tu empresa.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.lede">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:76</note>
+      </notes>
+      <segment>
+        <source>Sitios corporativos que explican con claridad qué hacés, transmiten confianza y facilitan que te contacten.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.item1">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:78</note>
+        <note category="location">src/app/features/services/services.data.ts:34</note>
+      </notes>
+      <segment>
+        <source>Sitios corporativos</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.item3">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:79</note>
+      </notes>
+      <segment>
+        <source>Formularios, reservas y consultas</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.item5">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:80</note>
+      </notes>
+      <segment>
+        <source>Rápidos, accesibles y preparados para buscadores</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.cta">
+      <notes>
+        <note category="location">src/app/features/home/showcase/showcase.ts:82</note>
+      </notes>
+      <segment>
+        <source>Quiero una web profesional</source>
       </segment>
     </unit>
     <unit id="notFound.label">
@@ -1410,6 +1285,14 @@
         <source>Conocer nuestra forma de trabajar</source>
       </segment>
     </unit>
+    <unit id="showcase.web.hint">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:27</note>
+      </notes>
+      <segment>
+        <source>Sitios y páginas</source>
+      </segment>
+    </unit>
     <unit id="services.web.value">
       <notes>
         <note category="location">src/app/features/services/services.data.ts:28</note>
@@ -1488,6 +1371,22 @@
       </notes>
       <segment>
         <source>Sitios en varios idiomas</source>
+      </segment>
+    </unit>
+    <unit id="home.examples.web.cta">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:41</note>
+      </notes>
+      <segment>
+        <source>Consultar por una web</source>
+      </segment>
+    </unit>
+    <unit id="showcase.system.hint">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:48</note>
+      </notes>
+      <segment>
+        <source>Gestión y plataformas</source>
       </segment>
     </unit>
     <unit id="services.software.value">
@@ -1578,12 +1477,28 @@
         <source>Modernización de sistemas</source>
       </segment>
     </unit>
+    <unit id="home.examples.software.cta">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:62</note>
+      </notes>
+      <segment>
+        <source>Consultar por un sistema</source>
+      </segment>
+    </unit>
     <unit id="services.automation.name">
       <notes>
         <note category="location">src/app/features/services/services.data.ts:68</note>
       </notes>
       <segment>
         <source>Automatización e IA</source>
+      </segment>
+    </unit>
+    <unit id="showcase.flow.hint">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:69</note>
+      </notes>
+      <segment>
+        <source>Integraciones e IA</source>
       </segment>
     </unit>
     <unit id="services.automation.value">
@@ -1672,6 +1587,14 @@
       </notes>
       <segment>
         <source>WhatsApp y email</source>
+      </segment>
+    </unit>
+    <unit id="home.examples.automation.cta">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:83</note>
+      </notes>
+      <segment>
+        <source>Consultar por automatización</source>
       </segment>
     </unit>
     <unit id="services.extra.support">
