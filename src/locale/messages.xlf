@@ -955,7 +955,7 @@
     </unit>
     <unit id="5043134966263440425">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:125</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:113</note>
       </notes>
       <segment>
         <source>Ideal si</source>
@@ -963,7 +963,7 @@
     </unit>
     <unit id="6859092886471764663">
       <notes>
-        <note category="location">src/app/features/home/showcase/showcase.html:135,136</note>
+        <note category="location">src/app/features/home/showcase/showcase.html:123,124</note>
       </notes>
       <segment>
         <source>Ver en detalle</source>
@@ -2596,7 +2596,7 @@
     </unit>
     <unit id="process.kicker">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.html:4,6</note>
+        <note category="location">src/app/shared/process-steps/process-steps.html:5,7</note>
       </notes>
       <segment>
         <source>Cómo trabajamos</source>
@@ -2604,7 +2604,7 @@
     </unit>
     <unit id="process.heading">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.html:7,9</note>
+        <note category="location">src/app/shared/process-steps/process-steps.html:8,10</note>
       </notes>
       <segment>
         <source> Entender primero.<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/><pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Construir con criterio.</pc></source>
@@ -2612,7 +2612,7 @@
     </unit>
     <unit id="process.lede">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.html:10,12</note>
+        <note category="location">src/app/shared/process-steps/process-steps.html:11,13</note>
       </notes>
       <segment>
         <source> Del problema a una primera entrega útil. Sabés qué vamos a construir, en qué orden y qué vas a recibir en cada etapa. </source>
@@ -2620,7 +2620,7 @@
     </unit>
     <unit id="process.result">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.html:24,25</note>
+        <note category="location">src/app/shared/process-steps/process-steps.html:45,46</note>
       </notes>
       <segment>
         <source>Resultado</source>
@@ -2628,7 +2628,7 @@
     </unit>
     <unit id="home.step1.title">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:14</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:16</note>
       </notes>
       <segment>
         <source>Entender</source>
@@ -2636,7 +2636,7 @@
     </unit>
     <unit id="home.step1.text">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:15</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:17</note>
       </notes>
       <segment>
         <source>Conversamos sobre tu negocio, el problema y las herramientas que ya usás.</source>
@@ -2644,7 +2644,7 @@
     </unit>
     <unit id="home.step1.result">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:16</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:18</note>
       </notes>
       <segment>
         <source>Un diagnóstico claro.</source>
@@ -2652,7 +2652,7 @@
     </unit>
     <unit id="home.step2.title">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:19</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:21</note>
       </notes>
       <segment>
         <source>Definir</source>
@@ -2660,7 +2660,7 @@
     </unit>
     <unit id="home.step2.text">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:20</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:22</note>
       </notes>
       <segment>
         <source>Proponemos alcance, prioridades y plan de trabajo antes de escribir código.</source>
@@ -2668,7 +2668,7 @@
     </unit>
     <unit id="home.step2.result">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:21</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:23</note>
       </notes>
       <segment>
         <source>Una propuesta concreta.</source>
@@ -2676,7 +2676,7 @@
     </unit>
     <unit id="home.step3.title">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:24</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:26</note>
       </notes>
       <segment>
         <source>Construir</source>
@@ -2684,7 +2684,7 @@
     </unit>
     <unit id="home.step3.text">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:25</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:27</note>
       </notes>
       <segment>
         <source>Desarrollamos por etapas. En cada entrega revisás avances reales y ajustamos prioridades.</source>
@@ -2692,7 +2692,7 @@
     </unit>
     <unit id="home.step3.result">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:26</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:28</note>
       </notes>
       <segment>
         <source>Software probado, listo para usar.</source>
@@ -2700,7 +2700,7 @@
     </unit>
     <unit id="home.step4.title">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:29</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:31</note>
       </notes>
       <segment>
         <source>Acompañar</source>
@@ -2708,7 +2708,7 @@
     </unit>
     <unit id="home.step4.text">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:30</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:32</note>
       </notes>
       <segment>
         <source>Mantenimiento, soporte y nuevas mejoras a medida que tu empresa lo necesita.</source>
@@ -2716,7 +2716,7 @@
     </unit>
     <unit id="home.step4.result">
       <notes>
-        <note category="location">src/app/shared/process-steps/process-steps.ts:31</note>
+        <note category="location">src/app/shared/process-steps/process-steps.ts:33</note>
       </notes>
       <segment>
         <source>Un sistema que evoluciona.</source>

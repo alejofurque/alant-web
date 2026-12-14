@@ -1,12 +1,11 @@
 /* Escena 3D de la escultura para el hero. Se carga en un chunk aparte y solo en el navegador.
-   El lienzo es transparente: la pieza, su reflejo y su sombra se componen sobre el fondo del sitio,
+   El lienzo es transparente: la pieza y su sombra se componen sobre el fondo del sitio,
    y el brillo de las luces mint se suma encima. Solo brillan las piezas en la capa LUZ. */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { Reflector } from 'three/addons/objects/Reflector.js';
 import { crearA, crearMateriales, MEDIDAS, Pose } from './modelo-a';
 
 export interface Escultura {
@@ -112,70 +111,23 @@ export async function montarEscultura(
   contraluz.position.set(-4, 3, -5);
   escena.add(contraluz);
   escena.add(new THREE.HemisphereLight('#cfe9ff', '#0b1113', 0.3));
-  // Luz mint dentro de la A y al ras de la base: tiñe las caras interiores, como en la foto de estudio.
-  const interior = new THREE.PointLight('#97e5b3', 0.8, 3, 2);
-  interior.position.set(0, 1.15, 0.55);
-  const ras = new THREE.PointLight('#97e5b3', 0.6, 2.2, 2);
-  ras.position.set(0, 0.12, 1.1);
-  escena.add(interior, ras);
+  // Luz mint junto a la barra: apenas tiñe las caras interiores del hueco.
+  const interior = new THREE.PointLight('#97e5b3', 0.45, 1.6, 2);
+  interior.position.set(0, 0.9, 0.5);
+  escena.add(interior);
 
-  /* Piso: reflejo real (solo escritorio) y sombra, que se apagan con la distancia. */
-  const reflejo = op.compacto
-    ? null
-    : new Reflector(new THREE.PlaneGeometry(14, 14), {
-        shader: {
-          name: 'ReflejoConFundido',
-          uniforms: {
-            color: { value: null },
-            tDiffuse: { value: null },
-            textureMatrix: { value: null },
-          },
-          vertexShader: /* glsl */ `
-            uniform mat4 textureMatrix;
-            varying vec4 vUv;
-            varying vec2 vPlano;
-            void main() {
-              vUv = textureMatrix * vec4(position, 1.0);
-              vPlano = position.xy;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }`,
-          fragmentShader: /* glsl */ `
-            uniform vec3 color;
-            uniform sampler2D tDiffuse;
-            varying vec4 vUv;
-            varying vec2 vPlano;
-            void main() {
-              vec4 r = texture2DProj(tDiffuse, vUv);
-              float f = (1.0 - smoothstep(0.8, 4.2, length(vPlano * vec2(0.8, 1.15)))) * 0.42;
-              gl_FragColor = vec4(r.rgb * color * f, r.a * f);
-            }`,
-        },
-        color: '#b7c2c0',
-        textureWidth: 1024,
-        textureHeight: 1024,
-        multisample: 4,
-      });
-  if (reflejo) {
-    const m = reflejo.material as THREE.ShaderMaterial;
-    m.transparent = true;
-    m.depthWrite = false;
-    m.premultipliedAlpha = true;
-    reflejo.rotation.x = -Math.PI / 2;
-    reflejo.position.y = -0.0712;
-    escena.add(reflejo);
-  }
+  /* Piso invisible: solo recibe la sombra de contacto. */
   const sombra = new THREE.Mesh(
     new THREE.PlaneGeometry(9, 9),
-    new THREE.ShadowMaterial({ opacity: 0.6 }),
+    new THREE.ShadowMaterial({ opacity: 0.5 }),
   );
   sombra.rotation.x = -Math.PI / 2;
-  sombra.position.y = -0.0705;
   sombra.receiveShadow = true;
   escena.add(sombra);
 
   /* Escultura */
   await ceder();
-  const materiales = crearMateriales(op.compacto);
+  const materiales = crearMateriales();
   await ceder();
   const { grupo, piezas, lineas } = crearA(materiales);
   const pivote = new THREE.Group();
@@ -198,12 +150,10 @@ export async function montarEscultura(
       guardados.set(m, m.material);
       m.material = negro;
     });
-    if (reflejo) reflejo.visible = false;
   };
   const restaurar = () => {
     guardados.forEach((mat, o) => ((o as THREE.Mesh).material = mat as THREE.Material));
     guardados.clear();
-    if (reflejo) reflejo.visible = true;
   };
   const composerLuz = new EffectComposer(
     renderer,
@@ -286,7 +236,7 @@ export async function montarEscultura(
     const p = estado.progreso;
     // Sin movimiento autónomo: la pieza solo responde al scroll y al puntero.
     const despiece = suave(0.12, 0.85, p) * 0.75;
-    pivote.rotation.set(0.04 + p * 0.12 + estado.oy * 0.04, -0.18 + p * 0.8 + estado.ox * 0.1, 0);
+    pivote.rotation.set(0.02 + p * 0.12 + estado.oy * 0.04, -0.24 + p * 0.8 + estado.ox * 0.12, 0);
     for (const pieza of piezas) {
       const pose = pieza.userData['pose'] as Pose;
       tmp.copy(pose.despiece).multiplyScalar(despiece);
@@ -298,12 +248,12 @@ export async function montarEscultura(
         pose.rotDespiece.z * despiece,
       );
     }
-    // Encuadre que garantiza que la pieza (≈ 3,4 × 2,4 m) entre entera en cualquier proporción.
+    // Encuadre que garantiza que la pieza (≈ 2,8 × 2,5 m) entre entera en cualquier proporción.
     const tg = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
-    const distancia = Math.max(1.45 / tg, 1.95 / (tg * camara.aspect)) + 0.9 + p * 1.4;
-    camara.position.set(0, 1.8 + p * 0.4, distancia);
-    camara.lookAt(0, 0.98, 0);
-    bloom.strength = 0.45 - p * 0.15;
+    const distancia = Math.max(1.55 / tg, 1.85 / (tg * camara.aspect)) + 0.6 + p * 1.4;
+    camara.position.set(0, 1.45 + p * 0.4, distancia);
+    camara.lookAt(0, 1.12, 0);
+    bloom.strength = 0.35 - p * 0.1;
     final.uniforms['tiempo'].value = op.quieto ? 0 : t % 10;
   }
 
@@ -395,11 +345,8 @@ export async function montarEscultura(
         const m = o as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();
       });
-      Object.values(materiales).forEach((m) =>
-        Array.isArray(m) ? m.forEach((t) => t.dispose()) : m.dispose(),
-      );
+      Object.values(materiales).forEach((m) => m.dispose());
       entorno.dispose();
-      reflejo?.dispose();
       composer.dispose();
       composerLuz.dispose();
       renderer.dispose();

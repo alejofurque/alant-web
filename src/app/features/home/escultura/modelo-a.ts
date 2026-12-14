@@ -1,15 +1,38 @@
 /* Escultura «A»: estudio de forma, no isotipo aprobado.
-   Dos patas macizas de bordes redondeados (grafito pulido y acero cepillado), una línea de luz
-   mint en el vértice, tres estantes de vidrio y una base fina con su línea de luz.
-   Cada parte es un Mesh independiente con su pose de reposo y su vector de despiece, para que el
+   Una sola pieza de acero satinado con bordes muy redondeados y una barra de vidrio mint que la
+   atraviesa. Cada parte es un Mesh con su pose de reposo y su vector de despiece, para que el
    scroll pueda separarla y devolverla a su sitio. Unidades: metros de escena (alto ≈ 2,4). */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export const MEDIDAS = { alto: 2.4, semiluz: 1.22, ancho: 0.4, fondo: 0.5, ranura: 0.03 };
+const BISEL = {
+  bevelEnabled: true,
+  bevelThickness: 0.24,
+  bevelSize: 0.2,
+  bevelSegments: 16,
+  curveSegments: 40,
+};
+
+/* Perfil sin bisel: el bisel lo agranda `bevelSize` hacia afuera. */
+const PERFIL = {
+  alto: 2.32, // vértice exterior antes de redondear
+  semibase: 1.28, // medio ancho exterior en el piso
+  semiluz: 0.78, // medio ancho del hueco en el piso
+  altoHueco: 1.72, // vértice del hueco
+  radioVertice: 0.34,
+  radioHueco: 0.07,
+  fondo: 0.12, // cuerpo; con el bisel la pieza mide 0,6 de fondo
+};
+
+export const MEDIDAS = {
+  alto: PERFIL.alto + BISEL.bevelSize,
+  ancho: 2 * (PERFIL.semibase + BISEL.bevelSize),
+  fondo: PERFIL.fondo + 2 * BISEL.bevelThickness,
+};
 
 const MINT = new THREE.Color('#97e5b3');
 
@@ -20,180 +43,88 @@ export interface Pose {
   capa: number | null;
 }
 
-function lienzo(tam: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
-  const c = document.createElement('canvas');
-  c.width = c.height = tam;
-  return [c, c.getContext('2d')!];
-}
-
-// Vetas finas en una dirección: rugosidad y relieve del metal cepillado.
-function texturaCepillado(tam: number): THREE.CanvasTexture {
-  const [c, g] = lienzo(tam);
-  g.fillStyle = '#7a7a7a';
-  g.fillRect(0, 0, tam, tam);
-  for (let i = 0; i < tam * 3; i++) {
-    const y = Math.random() * tam;
-    const v = 100 + Math.random() * 70;
-    g.strokeStyle = `rgba(${v},${v},${v},${0.06 + Math.random() * 0.16})`;
-    g.lineWidth = Math.random() < 0.92 ? 0.5 : 1.2;
-    g.beginPath();
-    g.moveTo(0, y);
-    g.lineTo(tam, y + (Math.random() - 0.5) * 2);
-    g.stroke();
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.colorSpace = THREE.NoColorSpace;
-  t.anisotropy = 16;
-  return t;
-}
-
-export function crearMateriales(compacto: boolean) {
-  const cepillado = texturaCepillado(compacto ? 1024 : 2048);
-  const angulo = Math.atan2(MEDIDAS.alto, MEDIDAS.semiluz);
+export function crearMateriales() {
   const acero = new THREE.MeshPhysicalMaterial({
-    name: 'acero-cepillado',
-    color: '#c2cac9',
+    name: 'acero-satinado',
+    color: '#d3d8d7',
     metalness: 1,
+    // Sin mapas ni anisotropía: las UV del bisel saltan en las uniones y marcaban el vértice.
     roughness: 0.22,
-    roughnessMap: cepillado,
-    bumpMap: cepillado,
-    bumpScale: 0.12,
-    anisotropy: 0.35,
-    anisotropyRotation: -angulo,
-    envMapIntensity: 1.05,
-  });
-  const grafito = new THREE.MeshPhysicalMaterial({
-    name: 'grafito-pulido',
-    color: '#323c3f',
-    metalness: 1,
-    roughness: 0.15,
-    roughnessMap: cepillado,
-    anisotropy: 0.4,
-    anisotropyRotation: angulo,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 1.1,
-  });
-  const base = new THREE.MeshPhysicalMaterial({
-    name: 'acero-base',
-    color: '#b9c2c1',
-    metalness: 1,
-    roughness: 0.34,
-    anisotropy: 0.7,
-    envMapIntensity: 0.9,
+    envMapIntensity: 1.15,
   });
   const vidrio = new THREE.MeshPhysicalMaterial({
-    name: 'vidrio-estante',
-    color: '#e9fcef',
-    roughness: 0.06,
+    name: 'vidrio-mint',
+    color: '#d8f7e3',
+    roughness: 0.12,
     transmission: 1,
-    thickness: 0.05,
-    ior: 1.5,
-    attenuationColor: new THREE.Color('#5fcf8d'),
-    attenuationDistance: 0.6,
-    specularIntensity: 0.8,
+    thickness: 0.3,
+    ior: 1.45,
+    attenuationColor: new THREE.Color('#4fbf80'),
+    attenuationDistance: 0.35,
+    specularIntensity: 0.9,
     clearcoat: 1,
-    clearcoatRoughness: 0.03,
+    clearcoatRoughness: 0.05,
     emissive: MINT,
-    emissiveIntensity: 0.03,
-    envMapIntensity: 1.1,
+    emissiveIntensity: 0.22,
+    envMapIntensity: 1,
     transparent: true,
   });
   // Luz por encima de 1: el pase de brillo selectivo la recoge; no la afecta el tono.
   const luz = new THREE.MeshBasicMaterial({
     name: 'luz-mint',
-    color: MINT.clone().multiplyScalar(1.9),
+    color: MINT.clone().multiplyScalar(1.4),
     toneMapped: false,
   });
-  // Cantos de los estantes: líneas con grosor real en píxeles.
+  // Cantos de la barra: líneas con grosor real en píxeles.
   const canto = new LineMaterial({
     color: MINT,
-    linewidth: 1.4,
+    linewidth: 1.2,
     transparent: true,
-    opacity: 0.4,
+    opacity: 0.55,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  return { acero, grafito, base, vidrio, luz, canto, texturas: [cepillado] };
+  return { acero, vidrio, luz, canto };
 }
 
 export type Materiales = ReturnType<typeof crearMateriales>;
 
-const BISEL = {
-  bevelEnabled: true,
-  bevelThickness: 0.035,
-  bevelSize: 0.03,
-  bevelSegments: 10,
-  curveSegments: 24,
-};
-
-const G = MEDIDAS.ranura / 2 + BISEL.bevelSize;
-const Y_PUNTA = (MEDIDAS.alto * (MEDIDAS.semiluz - G)) / MEDIDAS.semiluz;
-// La pata izquierda termina un poco antes: la derecha corona el vértice, como en la referencia.
-const RECORTE_IZQUIERDA = 0.24;
-
-/* Una pata: corte horizontal en la base, canto vertical junto a la ranura del vértice y punta
-   redondeada. lado = -1 izquierda, 1 derecha. */
-function perfilPata(lado: 1 | -1, recorte = 0): THREE.Shape {
-  const { alto: H, semiluz: B, ancho: W } = MEDIDAS;
-  const yInterior = (H * (B - W - G)) / B;
-  const yTope = Y_PUNTA - recorte;
-  const xExterior = (y: number) => B * (1 - y / H);
-  const radio = recorte ? 0.05 : 0.2;
-  // Punto del canto exterior a `radio` de la esquina superior.
-  const esquina = new THREE.Vector2(recorte ? xExterior(yTope) : G, yTope);
-  const largo = Math.hypot(B - esquina.x, yTope);
-  const sobreCanto = new THREE.Vector2(
-    esquina.x + ((B - esquina.x) / largo) * radio,
-    yTope - (yTope / largo) * radio,
-  );
-  const x = (v: number) => v * lado;
+/* Λ macizo: patas que se afinan hacia arriba, vértice exterior muy redondeado y hueco en punta. */
+function perfilA(): THREE.Shape {
+  const { alto: H, semibase: B, semiluz: b, altoHueco: h, radioVertice: R, radioHueco: r } = PERFIL;
+  // Punto a distancia `d` del vértice (0, alto) sobre la recta que baja a (base, 0).
+  const sobre = (base: number, alto: number, d: number) => {
+    const largo = Math.hypot(base, alto);
+    return new THREE.Vector2((base / largo) * d, alto - (alto / largo) * d);
+  };
+  // Vértice exterior: arco circular tangente a las dos patas (una curva más cerrada que el bisel
+  // lo pliega sobre sí mismo y marca el vértice).
+  const mitad = Math.atan2(B, H);
+  const yCentro = H - R / Math.sin(mitad);
+  const int = sobre(b, h, r);
   const s = new THREE.Shape();
-  s.moveTo(x(B), 0);
-  s.lineTo(x(B - W), 0);
-  s.lineTo(x(G), yInterior);
-  if (recorte) {
-    s.lineTo(x(G), yTope);
-    s.lineTo(x(esquina.x - radio * 0.6), yTope);
-    s.quadraticCurveTo(x(esquina.x), esquina.y, x(sobreCanto.x), sobreCanto.y);
-  } else {
-    s.lineTo(x(G), yTope - radio);
-    s.quadraticCurveTo(x(G), yTope, x(sobreCanto.x), sobreCanto.y);
-  }
-  s.lineTo(x(B), 0);
+  s.moveTo(-B, 0);
+  s.lineTo(-b, 0);
+  s.lineTo(-int.x, int.y);
+  s.quadraticCurveTo(0, h, int.x, int.y);
+  s.lineTo(b, 0);
+  s.lineTo(B, 0);
+  // absarc traza solo la recta hasta el arco: un punto repetido ahí rompe el bisel.
+  s.absarc(0, yCentro, R, mitad, Math.PI - mitad, false);
+  s.lineTo(-B, 0);
   return s;
 }
 
-function extruir(perfil: THREE.Shape, fondo: number): THREE.BufferGeometry {
-  const profundidad = fondo - 2 * BISEL.bevelThickness;
-  const geo = new THREE.ExtrudeGeometry(perfil, { ...BISEL, depth: profundidad });
-  geo.translate(0, 0, -profundidad / 2);
-  return geo;
-}
-
-// Centra la geometría en su caja: cada pieza gira sobre sí misma.
-function centrar(geo: THREE.BufferGeometry): THREE.Vector3 {
-  geo.computeBoundingBox();
-  const c = new THREE.Vector3();
-  geo.boundingBox!.getCenter(c);
-  geo.translate(-c.x, -c.y, -c.z);
-  return c;
-}
-
-const anchoExterior = (y: number) => 2 * (MEDIDAS.semiluz - (MEDIDAS.semiluz / MEDIDAS.alto) * y);
+const xHueco = (y: number) => PERFIL.semiluz * (1 - y / PERFIL.altoHueco) - BISEL.bevelSize;
 
 interface OpcionesPieza {
-  desplazar?: THREE.Vector3;
   despiece?: THREE.Vector3;
   rotDespiece?: THREE.Euler;
   sombra?: boolean;
   cantos?: boolean;
-  capa?: number;
 }
 
 export function crearA(mat: Materiales) {
-  const { fondo: D } = MEDIDAS;
   const grupo = new THREE.Group();
   grupo.name = 'ALANT-A';
   const piezas: THREE.Mesh[] = [];
@@ -203,19 +134,19 @@ export function crearA(mat: Materiales) {
     nombre: string,
     geo: THREE.BufferGeometry,
     material: THREE.Material,
+    posicion: THREE.Vector3,
     o: OpcionesPieza = {},
   ) => {
-    const centro = centrar(geo);
     const malla = new THREE.Mesh(geo, material);
     malla.name = nombre;
-    malla.position.copy(centro).add(o.desplazar ?? new THREE.Vector3());
+    malla.position.copy(posicion);
     malla.castShadow = o.sombra ?? true;
     malla.receiveShadow = true;
     const pose: Pose = {
-      reposo: malla.position.clone(),
+      reposo: posicion.clone(),
       despiece: o.despiece ?? new THREE.Vector3(),
       rotDespiece: o.rotDespiece ?? new THREE.Euler(),
-      capa: o.capa ?? null,
+      capa: null,
     };
     malla.userData['pose'] = pose;
     if (o.cantos) {
@@ -232,56 +163,38 @@ export function crearA(mat: Materiales) {
     return malla;
   };
 
-  agregar('pata-izquierda', extruir(perfilPata(-1, RECORTE_IZQUIERDA), D), mat.grafito, {
-    despiece: new THREE.Vector3(-0.5, 0.06, -0.1),
-    rotDespiece: new THREE.Euler(0, 0.14, 0.06),
-  });
-  agregar('pata-derecha', extruir(perfilPata(1), D), mat.acero, {
-    despiece: new THREE.Vector3(0.5, 0.04, -0.2),
-    rotDespiece: new THREE.Euler(0, -0.14, -0.05),
-  });
-
-  // Línea de luz en la ranura del vértice, a ras del frente: sube hasta el tope de la pata izquierda.
-  const largoLuz = 0.72;
-  const yLuz = Y_PUNTA - RECORTE_IZQUIERDA + 0.06 - largoLuz / 2;
-  agregar('hoja-de-luz', new RoundedBoxGeometry(0.026, largoLuz, 0.03, 2, 0.011), mat.luz, {
-    desplazar: new THREE.Vector3(-0.002, yLuz, D / 2 + 0.002),
-    despiece: new THREE.Vector3(0, 0.45, 0.25),
-    sombra: false,
-  });
-
-  // Estantes de vidrio: atraviesan las patas y asoman un poco por delante.
-  [0.42, 0.74, 1.12].forEach((y, i) =>
-    agregar(
-      `estante-${i + 1}`,
-      new RoundedBoxGeometry(anchoExterior(y) * 0.8, 0.034, D + 0.08, 4, 0.016),
-      mat.vidrio,
-      {
-        desplazar: new THREE.Vector3(0.02, y, 0.04),
-        despiece: new THREE.Vector3(0, (i - 1) * 0.22, 0.75 + i * 0.12),
-        rotDespiece: new THREE.Euler(0.04 * (i - 1), 0, 0),
-        sombra: false,
-        cantos: true,
-        capa: i - 1,
-      },
-    ),
+  // Normales suaves en el bisel y el contorno curvo; las esquinas del piso y del hueco quedan vivas.
+  const geoA = toCreasedNormals(
+    new THREE.ExtrudeGeometry(perfilA(), { ...BISEL, depth: PERFIL.fondo }),
+    Math.PI / 6,
   );
+  // Apoyada en el piso (el bisel la agranda hacia abajo) y centrada en profundidad.
+  geoA.translate(0, BISEL.bevelSize, -PERFIL.fondo / 2);
+  agregar('a', geoA, mat.acero, new THREE.Vector3());
 
-  const fondoBase = 1.15;
-  const zocalo = agregar(
-    'zocalo',
-    new RoundedBoxGeometry(3.4, 0.07, fondoBase, 6, 0.022),
-    mat.base,
+  // Barra de vidrio: atraviesa las patas y asoma apenas por delante y por detrás.
+  const yBarra = 0.86;
+  const anchoBarra = 2 * (xHueco(yBarra - BISEL.bevelSize) + 0.24);
+  const fondoBarra = MEDIDAS.fondo + 0.04;
+  const barra = agregar(
+    'barra',
+    new RoundedBoxGeometry(anchoBarra, 0.24, fondoBarra, 4, 0.03),
+    mat.vidrio,
+    new THREE.Vector3(0, yBarra, 0),
     {
-      desplazar: new THREE.Vector3(0.05, -0.035, 0.08),
-      despiece: new THREE.Vector3(0, -0.3, 0),
+      despiece: new THREE.Vector3(0, 0.12, 0.7),
+      rotDespiece: new THREE.Euler(0.08, -0.12, 0),
+      sombra: false,
+      cantos: true,
     },
   );
-  zocalo.receiveShadow = false; // el VSM rayaba el canto trasero de la placa
-  const linea = new THREE.Mesh(new RoundedBoxGeometry(3.3, 0.014, 0.012, 2, 0.005), mat.luz);
-  linea.name = 'zocalo-linea';
-  linea.position.set(0, -0.004, fondoBase / 2 + 0.002);
-  zocalo.add(linea);
+  // Núcleo de luz dentro del vidrio: da el brillo mint sin teñir el acero.
+  const nucleo = new THREE.Mesh(
+    new RoundedBoxGeometry(anchoBarra - 0.2, 0.025, fondoBarra - 0.2, 2, 0.01),
+    mat.luz,
+  );
+  nucleo.name = 'barra-luz';
+  barra.add(nucleo);
 
   return { grupo, piezas, lineas };
 }

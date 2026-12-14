@@ -1,15 +1,36 @@
 <section class="process" [id]="sectionId()" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker reveal" i18n="@@process.kicker">Cómo trabajamos</p>
-      <div>
-        <h2 id="process-title" class="reveal" i18n="@@process.heading">
-          Entender primero.<br /><span>Construir con criterio.</span>
-        </h2>
-        <p class="section-lede reveal" i18n="@@process.lede">
-          Del problema a una primera entrega útil. Sabés qué vamos a construir, en qué orden y qué
-          vas a recibir en cada etapa.
-        </p>
+    <div class="process-intro">
+      <div class="section-head">
+        <p class="kicker reveal" i18n="@@process.kicker">Cómo trabajamos</p>
+        <div>
+          <h2 id="process-title" class="reveal" i18n="@@process.heading">
+            Entender primero.<br /><span>Construir con criterio.</span>
+          </h2>
+          <p class="section-lede reveal" i18n="@@process.lede">
+            Del problema a una primera entrega útil. Sabés qué vamos a construir, en qué orden y qué
+            vas a recibir en cada etapa.
+          </p>
+        </div>
+      </div>
+      <!-- Maqueta ilustrativa de una operación: decorativa, el texto de la sección la explica. -->
+      <div class="process-art reveal" aria-hidden="true" appTilt>
+        <div class="process-frame">
+          <img
+            src="/proceso/operacion-960.webp"
+            srcset="
+              /proceso/operacion-640.webp   640w,
+              /proceso/operacion-960.webp   960w,
+              /proceso/operacion-1254.webp 1254w
+            "
+            sizes="(min-width: 1100px) 620px, 92vw"
+            alt=""
+            width="1254"
+            height="896"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </div>
     <ol class="steps">

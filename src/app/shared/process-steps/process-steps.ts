@@ -1,8 +1,10 @@
 import { Component, input } from '@angular/core';
+import { Tilt } from '../tilt/tilt';
 
 /** The four-stage process, shared by the home and the studio page. */
 @Component({
   selector: 'app-process-steps',
+  imports: [Tilt],
   templateUrl: './process-steps.html',
   styleUrl: './process-steps.css',
 })
