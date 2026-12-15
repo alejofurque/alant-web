@@ -3,14 +3,23 @@
   <span class="eyebrow" aria-hidden="true">01 / Brief</span>
 </div>
 @if (!gateway.available) {
-  <div class="availability" id="form-availability">
+  <div class="availability" id="form-availability" data-nosnippet>
     <span class="availability-mark" aria-hidden="true">—</span>
     <div>
-      <strong i18n="@@contactForm.unavailableTitle">Envío por formulario aún no disponible</strong>
-      <p i18n="@@contactForm.unavailableCopyV2">
-        Estamos preparando este canal. Podés descargar la guía para ordenar tu consulta. Este
-        formulario está deshabilitado y no envía información.
-      </p>
+      @if (gateway.checked()) {
+        <strong i18n="@@contactForm.unavailableTitle"
+          >Envío por formulario aún no disponible</strong
+        >
+        <p i18n="@@contactForm.unavailableCopyV2">
+          Estamos preparando este canal. Podés descargar la guía para ordenar tu consulta. Este
+          formulario está deshabilitado y no envía información.
+        </p>
+      } @else {
+        <strong i18n="@@contactForm.loadingTitle">Cargando el formulario</strong>
+        <p i18n="@@contactForm.loadingCopy">
+          Para enviar tu consulta necesitás tener JavaScript activado en el navegador.
+        </p>
+      }
     </div>
   </div>
 }

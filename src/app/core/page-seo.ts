@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import publication from './publication.json';
+import { structuredData } from './structured-data';
 
 @Injectable()
 export class PageSeo extends TitleStrategy {
@@ -31,6 +32,7 @@ export class PageSeo extends TitleStrategy {
         content: new URL('/compartir.jpg', publication.origin).href,
       });
     this.document.querySelector('link[rel="canonical"]')?.remove();
+    this.document.getElementById('datos-estructurados')?.remove();
     this.meta.removeTag('property="og:url"');
     if (publication.origin && !missing) {
       const path = snapshot.url.split(/[?#]/)[0];
@@ -40,6 +42,19 @@ export class PageSeo extends TitleStrategy {
       canonical.href = url;
       this.document.head.appendChild(canonical);
       this.meta.updateTag({ property: 'og:url', content: url });
+      const data = this.document.createElement('script');
+      data.id = 'datos-estructurados';
+      data.type = 'application/ld+json';
+      data.textContent = JSON.stringify(
+        structuredData({
+          origin: publication.origin,
+          path,
+          title,
+          description,
+          breadcrumb: route.data['breadcrumb'] as string | undefined,
+        }),
+      );
+      this.document.head.appendChild(data);
     }
   }
 }

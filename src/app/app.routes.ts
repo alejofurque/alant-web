@@ -5,33 +5,36 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
-    title: $localize`:@@home.pageTitle:ALANT — Software a medida, desarrollo web y automatización`,
+    title: $localize`:@@home.pageTitle:Software a medida para empresas en Argentina | ALANT`,
     data: {
-      description: $localize`:@@home.metaDescription:Software a medida, desarrollo web e integración de sistemas para empresas. ALANT — Software Engineering Studio: tecnología y automatización para tu operación.`,
+      description: $localize`:@@home.metaDescription:Sistemas de gestión, integraciones y automatización para PyMEs y empresas medianas. ALANT, estudio de ingeniería de software en Córdoba, Argentina.`,
     },
   },
   {
     path: 'servicios',
     loadComponent: () => import('./features/services/services-page').then((m) => m.ServicesPage),
-    title: $localize`:@@servicesPage.metaTitle:Software, desarrollo web y automatización — Servicios ALANT`,
+    title: $localize`:@@servicesPage.metaTitle:Software a medida, integraciones y desarrollo web | ALANT`,
     data: {
-      description: $localize`:@@servicesPage.metaDescription:Software empresarial a medida, desarrollo web, integración de sistemas y automatización con IA para los procesos de tu empresa.`,
+      breadcrumb: $localize`:@@nav.services:Servicios`,
+      description: $localize`:@@servicesPage.metaDescription:Sistemas de gestión, portales, integración de ERP, CRM, pagos y WhatsApp, automatización con IA y sitios corporativos. Mirá qué incluye cada servicio.`,
     },
   },
   {
     path: 'estudio',
     loadComponent: () => import('./features/studio/studio-page').then((m) => m.StudioPage),
-    title: $localize`:@@studioPage.metaTitle:El estudio — Ingeniería de software con criterio | ALANT`,
+    title: $localize`:@@studioPage.metaTitle:Estudio de ingeniería de software en Córdoba | ALANT`,
     data: {
-      description: $localize`:@@studioPage.metaDescription:Un estudio boutique de ingeniería de software. Arquitectura, comunicación directa y soluciones construidas alrededor de cada empresa.`,
+      breadcrumb: $localize`:@@nav.studio:Estudio`,
+      description: $localize`:@@studioPage.metaDescription:Estudio boutique de software en Córdoba, Argentina. Hablás con quien construye, acordamos el alcance antes de programar y dejamos código que se puede mantener.`,
     },
   },
   {
     path: 'contacto',
     loadComponent: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
-    title: $localize`:@@contactPage.metaTitle:Contacto — Contanos sobre tu proyecto | ALANT`,
+    title: $localize`:@@contactPage.metaTitle:Contacto: contanos sobre tu proyecto de software | ALANT`,
     data: {
-      description: $localize`:@@contactPage.metaDescription:Prepará tu consulta sobre software a medida, integración o automatización. Compartí el contexto de tu empresa y lo que necesitás construir.`,
+      breadcrumb: $localize`:@@nav.contact:Contacto`,
+      description: $localize`:@@contactPage.metaDescription:Contanos qué necesitás resolver: un sistema a medida, una integración, una automatización o una web. Te respondemos con preguntas concretas o próximos pasos.`,
     },
   },
   {

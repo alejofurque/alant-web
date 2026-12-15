@@ -13,9 +13,10 @@ const inquiry = {
   website: '',
   consent: true,
 };
-async function setup(available = true, type = '') {
+async function setup(available = true, type = '', checked = true) {
   const gateway = {
     available,
+    checked: () => checked,
     privacyNotice: 'Aviso de prueba unitaria, sin efecto legal.',
     privacyVersion: 'test-v1',
     load: vi.fn().mockResolvedValue(undefined),
@@ -99,6 +100,13 @@ describe('Contact form delivery and accessibility', () => {
       'Tu consulta fue recibida',
     );
     expect(component.form.controls.message.value).toBe('');
+  });
+  it('shows a neutral notice while checking the channel and hides it from search snippets', async () => {
+    const { page } = await setup(false, '', false);
+    const notice = page.querySelector('#form-availability');
+    expect(notice?.textContent).toContain('Cargando el formulario');
+    expect(notice?.textContent).not.toContain('no disponible');
+    expect(notice?.hasAttribute('data-nosnippet')).toBe(true);
   });
   it('preserves the inquiry on error and allows a retry', async () => {
     const { component, gateway, fixture, page } = await setup();

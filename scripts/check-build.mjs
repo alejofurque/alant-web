@@ -17,7 +17,13 @@ for (const file of await readdir(root, { recursive: true })) {
   );
 }
 assert.deepEqual(Object.keys(manifest.routes).sort(), [...paths].sort());
-for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'compartir.jpg'])
+for (const file of [
+  'favicon.svg',
+  'favicon.ico',
+  'apple-touch-icon.png',
+  'compartir.jpg',
+  'logo-alant.png',
+])
   assert.ok((await stat(resolve(root, file))).size > 0, `${file}: missing brand asset`);
 const pages = new Map();
 for (const path of paths) {
@@ -50,6 +56,19 @@ for (const path of paths) {
       document.querySelector('meta[property="og:image"]').content,
       `${configuration.origin}/compartir.jpg`,
     );
+  // Título y descripción completos en los resultados, y datos estructurados coherentes.
+  assert.ok(document.title.length <= 60, `${path}: title too long (${document.title.length})`);
+  const length = document.querySelector('meta[name="description"]').content.length;
+  assert.ok(length <= 160, `${path}: description too long (${length})`);
+  const data = document.querySelector('script[type="application/ld+json"]');
+  if (configuration.origin && path !== '/404') {
+    const graph = JSON.parse(data.textContent)['@graph'];
+    const types = graph.map((node) => node['@type']);
+    assert.deepEqual(types.slice(0, 3), ['Organization', 'WebSite', 'WebPage']);
+    assert.equal(types.includes('BreadcrumbList'), path !== '/');
+    assert.equal(types.filter((type) => type === 'Service').length, path === '/servicios' ? 3 : 0);
+    assert.equal(graph[2].url, new URL(path, configuration.origin).href);
+  } else assert.equal(data, null);
   assert.equal(document.querySelector('link[hreflang="en"]'), null);
   assert.equal(document.querySelector('nav a[href*="proyectos"]'), null);
   assert.equal(document.querySelector('img[src*="precision-mint-board"]'), null);
@@ -95,7 +114,7 @@ for (const [path, document] of pages) {
 }
 const home = pages.get('/');
 const services = pages.get('/servicios');
-const serviceIds = ['web', 'software', 'automatizacion'];
+const serviceIds = ['software', 'automatizacion', 'web'];
 assert.deepEqual(
   [...services.querySelectorAll('section.svc')].map((section) => section.id),
   serviceIds,
@@ -122,8 +141,7 @@ assert.match(studio.querySelector('.blueprint figcaption').textContent, /Esquema
 assert.equal(studio.querySelectorAll('#proceso .steps li').length, 4);
 assert.deepEqual(
   [...home.querySelectorAll('.service-more')].map((a) => a.getAttribute('href')),
-  // La home presenta primero el software; /servicios mantiene su propio orden.
-  ['software', 'automatizacion', 'web'].map((id) => `/servicios#${id}`),
+  serviceIds.map((id) => `/servicios#${id}`),
 );
 assert.equal(home.querySelector('app-projects, #proyectos, app-project-card'), null);
 assert.ok(!home.body.textContent.includes('Portfolio en preparación'));
@@ -173,7 +191,7 @@ const contact = pages.get('/contacto');
 assert.equal(contact.querySelector('fieldset').disabled, true);
 assert.equal(contact.querySelector('button[type="submit"]').disabled, true);
 assert.ok(contact.querySelector('a[download][href="/consulta-alant.txt"]'));
-assert.match(contact.querySelector('#form-availability').textContent, /no envía información/);
+assert.match(contact.querySelector('#form-availability').textContent, /Cargando el formulario/);
 for (const field of contact.querySelectorAll('input, textarea, select'))
   assert.ok(contact.querySelector(`label[for="${field.id}"]`));
 assert.ok((await stat(resolve(root, '404.html'))).isFile());

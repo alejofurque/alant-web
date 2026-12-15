@@ -30,7 +30,10 @@ export class ContactDeliveryError extends Error {
 @Injectable({ providedIn: 'root' })
 export class ContactGateway {
   private readonly configuration = signal<PublicContactConfiguration | null>(null);
+  private readonly checkedState = signal(false);
   private loadId = 0;
+  /** La consulta de disponibilidad terminó, con o sin éxito. */
+  readonly checked = this.checkedState.asReadonly();
   get available(): boolean {
     return this.configuration()?.enabled === true;
   }
@@ -44,6 +47,7 @@ export class ContactGateway {
   async load(signal: AbortSignal): Promise<void> {
     const id = ++this.loadId;
     this.configuration.set(null);
+    this.checkedState.set(false);
     try {
       if (!/^\/api\/[a-z0-9/-]+$/i.test(siteConfig.contact.endpoint)) return;
       const response = await fetch(siteConfig.contact.endpoint, {
@@ -67,6 +71,8 @@ export class ContactGateway {
       }
     } catch {
       /* Static preview and unconfigured deployments remain disabled. */
+    } finally {
+      if (id === this.loadId && !signal.aborted) this.checkedState.set(true);
     }
   }
 

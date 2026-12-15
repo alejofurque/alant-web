@@ -47,7 +47,12 @@ describe('Corporate route metadata', () => {
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://example.test/contacto',
     );
+    const data = document.querySelectorAll('script[type="application/ld+json"]');
+    expect(data.length).toBe(1);
+    expect(data[0].textContent).toContain('https://example.test/#organizacion');
+    expect(data[0].textContent).not.toContain('tipo=');
     await harness.navigateByUrl('/missing');
+    expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
     expect(document.querySelector('link[rel="canonical"]')).toBeNull();
     expect(document.querySelector('meta[property="og:url"]')).toBeNull();
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(

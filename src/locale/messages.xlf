@@ -14,7 +14,7 @@
         <note category="location">src/app/app.routes.ts:8</note>
       </notes>
       <segment>
-        <source>ALANT — Software a medida, desarrollo web y automatización</source>
+        <source>Software a medida para empresas en Argentina | ALANT</source>
       </segment>
     </unit>
     <unit id="home.metaDescription">
@@ -22,7 +22,7 @@
         <note category="location">src/app/app.routes.ts:10</note>
       </notes>
       <segment>
-        <source>Software a medida, desarrollo web e integración de sistemas para empresas. ALANT — Software Engineering Studio: tecnología y automatización para tu operación.</source>
+        <source>Sistemas de gestión, integraciones y automatización para PyMEs y empresas medianas. ALANT, estudio de ingeniería de software en Córdoba, Argentina.</source>
       </segment>
     </unit>
     <unit id="servicesPage.metaTitle">
@@ -30,53 +30,89 @@
         <note category="location">src/app/app.routes.ts:16</note>
       </notes>
       <segment>
-        <source>Software, desarrollo web y automatización — Servicios ALANT</source>
+        <source>Software a medida, integraciones y desarrollo web | ALANT</source>
+      </segment>
+    </unit>
+    <unit id="nav.services">
+      <notes>
+        <note category="location">src/app/app.routes.ts:18</note>
+        <note category="location">src/app/features/services/services-page.html:3,4</note>
+        <note category="location">src/app/shared/footer/footer.html:15,16</note>
+        <note category="location">src/app/shared/header/header.html:17,18</note>
+        <note category="location">src/app/shared/header/header.html:63,64</note>
+      </notes>
+      <segment>
+        <source>Servicios</source>
       </segment>
     </unit>
     <unit id="servicesPage.metaDescription">
       <notes>
-        <note category="location">src/app/app.routes.ts:18</note>
+        <note category="location">src/app/app.routes.ts:19</note>
       </notes>
       <segment>
-        <source>Software empresarial a medida, desarrollo web, integración de sistemas y automatización con IA para los procesos de tu empresa.</source>
+        <source>Sistemas de gestión, portales, integración de ERP, CRM, pagos y WhatsApp, automatización con IA y sitios corporativos. Mirá qué incluye cada servicio.</source>
       </segment>
     </unit>
     <unit id="studioPage.metaTitle">
       <notes>
-        <note category="location">src/app/app.routes.ts:24</note>
+        <note category="location">src/app/app.routes.ts:25</note>
       </notes>
       <segment>
-        <source>El estudio — Ingeniería de software con criterio | ALANT</source>
+        <source>Estudio de ingeniería de software en Córdoba | ALANT</source>
+      </segment>
+    </unit>
+    <unit id="nav.studio">
+      <notes>
+        <note category="location">src/app/app.routes.ts:27</note>
+        <note category="location">src/app/features/studio/studio-page.html:4</note>
+        <note category="location">src/app/shared/footer/footer.html:18,20</note>
+        <note category="location">src/app/shared/header/header.html:25,27</note>
+        <note category="location">src/app/shared/header/header.html:73,75</note>
+      </notes>
+      <segment>
+        <source>Estudio</source>
       </segment>
     </unit>
     <unit id="studioPage.metaDescription">
       <notes>
-        <note category="location">src/app/app.routes.ts:26</note>
+        <note category="location">src/app/app.routes.ts:28</note>
       </notes>
       <segment>
-        <source>Un estudio boutique de ingeniería de software. Arquitectura, comunicación directa y soluciones construidas alrededor de cada empresa.</source>
+        <source>Estudio boutique de software en Córdoba, Argentina. Hablás con quien construye, acordamos el alcance antes de programar y dejamos código que se puede mantener.</source>
       </segment>
     </unit>
     <unit id="contactPage.metaTitle">
       <notes>
-        <note category="location">src/app/app.routes.ts:32</note>
+        <note category="location">src/app/app.routes.ts:34</note>
       </notes>
       <segment>
-        <source>Contacto — Contanos sobre tu proyecto | ALANT</source>
+        <source>Contacto: contanos sobre tu proyecto de software | ALANT</source>
+      </segment>
+    </unit>
+    <unit id="nav.contact">
+      <notes>
+        <note category="location">src/app/app.routes.ts:36</note>
+        <note category="location">src/app/features/contact/contact-page.html:3,4</note>
+        <note category="location">src/app/shared/footer/footer.html:21,22</note>
+        <note category="location">src/app/shared/header/header.html:31,34</note>
+        <note category="location">src/app/shared/header/header.html:80,83</note>
+      </notes>
+      <segment>
+        <source>Contacto</source>
       </segment>
     </unit>
     <unit id="contactPage.metaDescription">
       <notes>
-        <note category="location">src/app/app.routes.ts:34</note>
+        <note category="location">src/app/app.routes.ts:37</note>
       </notes>
       <segment>
-        <source>Prepará tu consulta sobre software a medida, integración o automatización. Compartí el contexto de tu empresa y lo que necesitás construir.</source>
+        <source>Contanos qué necesitás resolver: un sistema a medida, una integración, una automatización o una web. Te respondemos con preguntas concretas o próximos pasos.</source>
       </segment>
     </unit>
     <unit id="notFound.metaTitle">
       <notes>
-        <note category="location">src/app/app.routes.ts:40</note>
-        <note category="location">src/app/app.routes.ts:49</note>
+        <note category="location">src/app/app.routes.ts:43</note>
+        <note category="location">src/app/app.routes.ts:52</note>
       </notes>
       <segment>
         <source>Página no encontrada — ALANT</source>
@@ -84,11 +120,84 @@
     </unit>
     <unit id="notFound.description">
       <notes>
-        <note category="location">src/app/app.routes.ts:43</note>
-        <note category="location">src/app/app.routes.ts:52</note>
+        <note category="location">src/app/app.routes.ts:46</note>
+        <note category="location">src/app/app.routes.ts:55</note>
       </notes>
       <segment>
         <source>Esta dirección no corresponde a una página de ALANT. Volvé al inicio o explorá nuestros servicios.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.system.name">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:14</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:41</note>
+        <note category="location">src/app/features/services/services.data.ts:26</note>
+      </notes>
+      <segment>
+        <source>Software a medida</source>
+      </segment>
+    </unit>
+    <unit id="showcase.system.summary">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:15</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
+      </notes>
+      <segment>
+        <source>Sistemas de gestión, portales y herramientas internas para tu operación.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.flow.name">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:19</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:57</note>
+        <note category="location">src/app/features/services/services.data.ts:47</note>
+      </notes>
+      <segment>
+        <source>Integraciones y automatización</source>
+      </segment>
+    </unit>
+    <unit id="showcase.flow.summary">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:20</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:58</note>
+      </notes>
+      <segment>
+        <source>ERP, CRM, ecommerce, pagos y WhatsApp conectados, con IA donde aporta.</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.name">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:24</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:73</note>
+        <note category="location">src/app/features/services/services.data.ts:68</note>
+      </notes>
+      <segment>
+        <source>Desarrollo web</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.summary">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:25</note>
+        <note category="location">src/app/features/home/showcase/showcase.ts:74</note>
+      </notes>
+      <segment>
+        <source>Sitios corporativos claros, rápidos y preparados para buscadores.</source>
+      </segment>
+    </unit>
+    <unit id="seo.organization">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:45</note>
+      </notes>
+      <segment>
+        <source>Estudio de ingeniería de software que diseña, desarrolla e integra sistemas a medida para PyMEs y empresas medianas.</source>
+      </segment>
+    </unit>
+    <unit id="seo.home">
+      <notes>
+        <note category="location">src/app/core/structured-data.ts:92</note>
+      </notes>
+      <segment>
+        <source>Inicio</source>
       </segment>
     </unit>
     <unit id="contactForm.title">
@@ -101,7 +210,7 @@
     </unit>
     <unit id="contactForm.unavailableTitle">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:9,10</note>
+        <note category="location">src/app/features/contact/contact-form.html:11,13</note>
       </notes>
       <segment>
         <source>Envío por formulario aún no disponible</source>
@@ -109,15 +218,31 @@
     </unit>
     <unit id="contactForm.unavailableCopyV2">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:11,15</note>
+        <note category="location">src/app/features/contact/contact-form.html:14,17</note>
       </notes>
       <segment>
         <source> Estamos preparando este canal. Podés descargar la guía para ordenar tu consulta. Este formulario está deshabilitado y no envía información. </source>
       </segment>
     </unit>
+    <unit id="contactForm.loadingTitle">
+      <notes>
+        <note category="location">src/app/features/contact/contact-form.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Cargando el formulario</source>
+      </segment>
+    </unit>
+    <unit id="contactForm.loadingCopy">
+      <notes>
+        <note category="location">src/app/features/contact/contact-form.html:20,23</note>
+      </notes>
+      <segment>
+        <source> Para enviar tu consulta necesitás tener JavaScript activado en el navegador. </source>
+      </segment>
+    </unit>
     <unit id="contactForm.required">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:25,27</note>
+        <note category="location">src/app/features/contact/contact-form.html:34,36</note>
       </notes>
       <segment>
         <source> Todos los campos son obligatorios salvo Empresa. </source>
@@ -125,7 +250,7 @@
     </unit>
     <unit id="contactForm.legend">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:28,29</note>
+        <note category="location">src/app/features/contact/contact-form.html:37,38</note>
       </notes>
       <segment>
         <source>Datos de la consulta</source>
@@ -133,7 +258,7 @@
     </unit>
     <unit id="contactForm.name">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:31,33</note>
+        <note category="location">src/app/features/contact/contact-form.html:40,42</note>
       </notes>
       <segment>
         <source>Nombre</source>
@@ -141,7 +266,7 @@
     </unit>
     <unit id="contactForm.nameError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:44,46</note>
+        <note category="location">src/app/features/contact/contact-form.html:53,55</note>
       </notes>
       <segment>
         <source> Ingresá tu nombre, entre 2 y 100 caracteres. </source>
@@ -149,7 +274,7 @@
     </unit>
     <unit id="contactForm.email">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:49,51</note>
+        <note category="location">src/app/features/contact/contact-form.html:58,60</note>
       </notes>
       <segment>
         <source>Email</source>
@@ -157,7 +282,7 @@
     </unit>
     <unit id="contactForm.emailError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:63,66</note>
+        <note category="location">src/app/features/contact/contact-form.html:72,75</note>
       </notes>
       <segment>
         <source> Ingresá un email válido para poder responderte. </source>
@@ -165,7 +290,7 @@
     </unit>
     <unit id="contactForm.company">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:69,70</note>
+        <note category="location">src/app/features/contact/contact-form.html:78,79</note>
       </notes>
       <segment>
         <source>Empresa <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">(opcional)</pc></source>
@@ -173,7 +298,7 @@
     </unit>
     <unit id="contactForm.companyError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:81,84</note>
+        <note category="location">src/app/features/contact/contact-form.html:90,93</note>
       </notes>
       <segment>
         <source> Usá hasta 160 caracteres para el nombre de la empresa. </source>
@@ -181,7 +306,7 @@
     </unit>
     <unit id="contactForm.type">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:86,88</note>
+        <note category="location">src/app/features/contact/contact-form.html:95,97</note>
       </notes>
       <segment>
         <source>Tipo de proyecto</source>
@@ -189,7 +314,7 @@
     </unit>
     <unit id="contactForm.typeError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:101,103</note>
+        <note category="location">src/app/features/contact/contact-form.html:110,112</note>
       </notes>
       <segment>
         <source> Elegí una de las opciones disponibles. </source>
@@ -197,7 +322,7 @@
     </unit>
     <unit id="contactForm.message">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:107,108</note>
+        <note category="location">src/app/features/contact/contact-form.html:116,117</note>
       </notes>
       <segment>
         <source>¿Qué necesitás resolver?</source>
@@ -205,7 +330,7 @@
     </unit>
     <unit id="contactForm.messageHelp">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:109,112</note>
+        <note category="location">src/app/features/contact/contact-form.html:118,121</note>
       </notes>
       <segment>
         <source> Contanos qué sucede hoy, qué sistemas usás y qué te gustaría cambiar. Entre 20 y 4000 caracteres. </source>
@@ -213,7 +338,7 @@
     </unit>
     <unit id="contactForm.messageError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:125,128</note>
+        <note category="location">src/app/features/contact/contact-form.html:134,137</note>
       </notes>
       <segment>
         <source> Describí tu necesidad en entre 20 y 4000 caracteres. </source>
@@ -221,7 +346,7 @@
     </unit>
     <unit id="contactForm.honeypot">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:130,132</note>
+        <note category="location">src/app/features/contact/contact-form.html:139,141</note>
       </notes>
       <segment>
         <source>Dejar este campo vacío</source>
@@ -229,7 +354,7 @@
     </unit>
     <unit id="contactForm.sensitive">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:140,142</note>
+        <note category="location">src/app/features/contact/contact-form.html:149,151</note>
       </notes>
       <segment>
         <source> No incluyas contraseñas ni información confidencial. </source>
@@ -237,7 +362,7 @@
     </unit>
     <unit id="contactForm.privacySummary">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:144,145</note>
+        <note category="location">src/app/features/contact/contact-form.html:153,154</note>
       </notes>
       <segment>
         <source>Cómo usamos tus datos</source>
@@ -245,7 +370,7 @@
     </unit>
     <unit id="contactForm.consent">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:157,159</note>
+        <note category="location">src/app/features/contact/contact-form.html:166,168</note>
       </notes>
       <segment>
         <source> Leí el aviso de privacidad y autorizo el uso de mis datos para gestionar y responder esta consulta. </source>
@@ -253,7 +378,7 @@
     </unit>
     <unit id="contactForm.consentError">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:163,167</note>
+        <note category="location">src/app/features/contact/contact-form.html:172,176</note>
       </notes>
       <segment>
         <source> Necesitamos tu autorización para gestionar esta consulta. </source>
@@ -261,7 +386,7 @@
     </unit>
     <unit id="contactForm.disabled">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:173,174</note>
+        <note category="location">src/app/features/contact/contact-form.html:182,183</note>
       </notes>
       <segment>
         <source>Envío no disponible</source>
@@ -269,7 +394,7 @@
     </unit>
     <unit id="contactForm.sending">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:175,177</note>
+        <note category="location">src/app/features/contact/contact-form.html:184,186</note>
       </notes>
       <segment>
         <source>Enviando consulta…</source>
@@ -277,7 +402,7 @@
     </unit>
     <unit id="contactForm.submit">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:177,179</note>
+        <note category="location">src/app/features/contact/contact-form.html:186,188</note>
       </notes>
       <segment>
         <source>Enviar consulta</source>
@@ -285,7 +410,7 @@
     </unit>
     <unit id="contactForm.success">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:184,186</note>
+        <note category="location">src/app/features/contact/contact-form.html:193,195</note>
       </notes>
       <segment>
         <source> Tu consulta fue recibida. Gracias por compartir el contexto de tu proyecto. </source>
@@ -293,7 +418,7 @@
     </unit>
     <unit id="contactForm.sendingStatus">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:188,192</note>
+        <note category="location">src/app/features/contact/contact-form.html:197,201</note>
       </notes>
       <segment>
         <source> Estamos enviando tu consulta. Esperá la confirmación. </source>
@@ -301,7 +426,7 @@
     </unit>
     <unit id="contactForm.rateLimit">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:196,199</note>
+        <note category="location">src/app/features/contact/contact-form.html:205,208</note>
       </notes>
       <segment>
         <source> Se alcanzó el límite de intentos. Tus datos siguen en el formulario; esperá unos minutos antes de volver a intentarlo. </source>
@@ -309,7 +434,7 @@
     </unit>
     <unit id="contactForm.failureV2">
       <notes>
-        <note category="location">src/app/features/contact/contact-form.html:201,204</note>
+        <note category="location">src/app/features/contact/contact-form.html:210,213</note>
       </notes>
       <segment>
         <source> No pudimos confirmar el envío. Tus datos siguen en el formulario; podés volver a intentarlo. </source>
@@ -353,17 +478,6 @@
       </notes>
       <segment>
         <source>Todavía no lo tengo definido</source>
-      </segment>
-    </unit>
-    <unit id="nav.contact">
-      <notes>
-        <note category="location">src/app/features/contact/contact-page.html:3,4</note>
-        <note category="location">src/app/shared/footer/footer.html:21,22</note>
-        <note category="location">src/app/shared/header/header.html:31,34</note>
-        <note category="location">src/app/shared/header/header.html:80,83</note>
-      </notes>
-      <segment>
-        <source>Contacto</source>
       </segment>
     </unit>
     <unit id="contactPage.title">
@@ -943,23 +1057,6 @@
         <source>Código documentado y mantenible</source>
       </segment>
     </unit>
-    <unit id="showcase.system.name">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:41</note>
-        <note category="location">src/app/features/services/services.data.ts:47</note>
-      </notes>
-      <segment>
-        <source>Software a medida</source>
-      </segment>
-    </unit>
-    <unit id="showcase.system.summary">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:42</note>
-      </notes>
-      <segment>
-        <source>Sistemas de gestión, portales y herramientas internas para tu operación.</source>
-      </segment>
-    </unit>
     <unit id="showcase.system.title">
       <notes>
         <note category="location">src/app/features/home/showcase/showcase.ts:43</note>
@@ -1006,22 +1103,6 @@
       </notes>
       <segment>
         <source>Quiero un sistema a medida</source>
-      </segment>
-    </unit>
-    <unit id="showcase.flow.name">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:57</note>
-      </notes>
-      <segment>
-        <source>Integraciones y automatización</source>
-      </segment>
-    </unit>
-    <unit id="showcase.flow.summary">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:58</note>
-      </notes>
-      <segment>
-        <source>ERP, CRM, ecommerce, pagos y WhatsApp conectados, con IA donde aporta.</source>
       </segment>
     </unit>
     <unit id="showcase.flow.title">
@@ -1072,23 +1153,6 @@
         <source>Quiero automatizar procesos</source>
       </segment>
     </unit>
-    <unit id="showcase.web.name">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:73</note>
-        <note category="location">src/app/features/services/services.data.ts:26</note>
-      </notes>
-      <segment>
-        <source>Desarrollo web</source>
-      </segment>
-    </unit>
-    <unit id="showcase.web.summary">
-      <notes>
-        <note category="location">src/app/features/home/showcase/showcase.ts:74</note>
-      </notes>
-      <segment>
-        <source>Sitios corporativos claros, rápidos y preparados para buscadores.</source>
-      </segment>
-    </unit>
     <unit id="showcase.web.title">
       <notes>
         <note category="location">src/app/features/home/showcase/showcase.ts:75</note>
@@ -1108,7 +1172,7 @@
     <unit id="showcase.web.item1">
       <notes>
         <note category="location">src/app/features/home/showcase/showcase.ts:78</note>
-        <note category="location">src/app/features/services/services.data.ts:34</note>
+        <note category="location">src/app/features/services/services.data.ts:76</note>
       </notes>
       <segment>
         <source>Sitios corporativos</source>
@@ -1178,39 +1242,28 @@
         <source>Explorar servicios ↗</source>
       </segment>
     </unit>
-    <unit id="nav.services">
-      <notes>
-        <note category="location">src/app/features/services/services-page.html:3,4</note>
-        <note category="location">src/app/shared/footer/footer.html:15,16</note>
-        <note category="location">src/app/shared/header/header.html:17,18</note>
-        <note category="location">src/app/shared/header/header.html:63,64</note>
-      </notes>
-      <segment>
-        <source>Servicios</source>
-      </segment>
-    </unit>
-    <unit id="servicesPage.titleV2">
+    <unit id="servicesPage.titleV3">
       <notes>
         <note category="location">src/app/features/services/services-page.html:5,6</note>
       </notes>
       <segment>
-        <source>Lo que tu empresa necesita,</source>
+        <source>Software, integraciones y webs</source>
       </segment>
     </unit>
-    <unit id="servicesPage.accentV2">
+    <unit id="servicesPage.accentV3">
       <notes>
         <note category="location">src/app/features/services/services-page.html:7,8</note>
       </notes>
       <segment>
-        <source>construido a medida.</source>
+        <source>a medida de tu empresa.</source>
       </segment>
     </unit>
-    <unit id="servicesPage.introV3">
+    <unit id="servicesPage.introV4">
       <notes>
         <note category="location">src/app/features/services/services-page.html:9,10</note>
       </notes>
       <segment>
-        <source>Web, software y automatización. Elegí por dónde empezar.</source>
+        <source>Sistemas propios, herramientas conectadas y sitios claros. Elegí por dónde empezar.</source>
       </segment>
     </unit>
     <unit id="servicesPage.index">
@@ -1285,105 +1338,9 @@
         <source>Conocer nuestra forma de trabajar</source>
       </segment>
     </unit>
-    <unit id="showcase.web.hint">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:27</note>
-      </notes>
-      <segment>
-        <source>Sitios y páginas</source>
-      </segment>
-    </unit>
-    <unit id="services.web.value">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:28</note>
-      </notes>
-      <segment>
-        <source>Una web clara y rápida que genera consultas.</source>
-      </segment>
-    </unit>
-    <unit id="services.web.titleV3">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:29</note>
-      </notes>
-      <segment>
-        <source>Una web que explica qué hacés.</source>
-      </segment>
-    </unit>
-    <unit id="services.web.ledeV3">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:30</note>
-      </notes>
-      <segment>
-        <source>Sitios y páginas a medida: claros para tus clientes, rápidos y preparados para buscadores.</source>
-      </segment>
-    </unit>
-    <unit id="services.web.now">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:31</note>
-      </notes>
-      <segment>
-        <source>Una web lenta o que no te representa.</source>
-      </segment>
-    </unit>
-    <unit id="services.web.after">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:32</note>
-      </notes>
-      <segment>
-        <source>Una web clara, rápida y fácil de contactar.</source>
-      </segment>
-    </unit>
-    <unit id="services.web.item2">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:35</note>
-      </notes>
-      <segment>
-        <source>Landing pages</source>
-      </segment>
-    </unit>
-    <unit id="services.web.item3">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:36</note>
-      </notes>
-      <segment>
-        <source>Formularios y reservas</source>
-      </segment>
-    </unit>
-    <unit id="services.web.item4">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:37</note>
-      </notes>
-      <segment>
-        <source>Catálogos de productos</source>
-      </segment>
-    </unit>
-    <unit id="services.web.item5">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:38</note>
-      </notes>
-      <segment>
-        <source>Rediseño de sitios existentes</source>
-      </segment>
-    </unit>
-    <unit id="services.web.item6">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:39</note>
-      </notes>
-      <segment>
-        <source>Sitios en varios idiomas</source>
-      </segment>
-    </unit>
-    <unit id="home.examples.web.cta">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:41</note>
-      </notes>
-      <segment>
-        <source>Consultar por una web</source>
-      </segment>
-    </unit>
     <unit id="showcase.system.hint">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:48</note>
+        <note category="location">src/app/features/services/services.data.ts:27</note>
       </notes>
       <segment>
         <source>Gestión y plataformas</source>
@@ -1391,23 +1348,23 @@
     </unit>
     <unit id="services.software.value">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:49</note>
+        <note category="location">src/app/features/services/services.data.ts:28</note>
       </notes>
       <segment>
         <source>Un sistema propio para ordenar tu operación.</source>
       </segment>
     </unit>
-    <unit id="services.software.titleV3">
+    <unit id="services.software.titleV4">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:50</note>
+        <note category="location">src/app/features/services/services.data.ts:29</note>
       </notes>
       <segment>
-        <source>Un sistema pensado para tu equipo.</source>
+        <source>Software a medida, pensado para tu equipo.</source>
       </segment>
     </unit>
     <unit id="services.software.ledeV3">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:51</note>
+        <note category="location">src/app/features/services/services.data.ts:30</note>
       </notes>
       <segment>
         <source>Gestión, portales y herramientas internas con los permisos y reglas de tu operación.</source>
@@ -1415,7 +1372,7 @@
     </unit>
     <unit id="services.software.now">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:52</note>
+        <note category="location">src/app/features/services/services.data.ts:31</note>
       </notes>
       <segment>
         <source>Planillas y mensajes que ya no alcanzan.</source>
@@ -1423,7 +1380,7 @@
     </unit>
     <unit id="services.software.after">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:53</note>
+        <note category="location">src/app/features/services/services.data.ts:32</note>
       </notes>
       <segment>
         <source>Un solo lugar para trabajar, con estados claros.</source>
@@ -1431,7 +1388,7 @@
     </unit>
     <unit id="services.software.item1">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:55</note>
+        <note category="location">src/app/features/services/services.data.ts:34</note>
       </notes>
       <segment>
         <source>Gestión de pedidos</source>
@@ -1439,7 +1396,7 @@
     </unit>
     <unit id="services.software.item2">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:56</note>
+        <note category="location">src/app/features/services/services.data.ts:35</note>
       </notes>
       <segment>
         <source>Portales de clientes</source>
@@ -1447,7 +1404,7 @@
     </unit>
     <unit id="services.software.item3">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:57</note>
+        <note category="location">src/app/features/services/services.data.ts:36</note>
       </notes>
       <segment>
         <source>Herramientas internas</source>
@@ -1455,7 +1412,7 @@
     </unit>
     <unit id="services.software.cap4">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:58</note>
+        <note category="location">src/app/features/services/services.data.ts:37</note>
       </notes>
       <segment>
         <source>Paneles de seguimiento</source>
@@ -1463,7 +1420,7 @@
     </unit>
     <unit id="services.software.cap5">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:59</note>
+        <note category="location">src/app/features/services/services.data.ts:38</note>
       </notes>
       <segment>
         <source>MVPs y productos digitales</source>
@@ -1471,7 +1428,7 @@
     </unit>
     <unit id="services.software.cap6">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:60</note>
+        <note category="location">src/app/features/services/services.data.ts:39</note>
       </notes>
       <segment>
         <source>Modernización de sistemas</source>
@@ -1479,23 +1436,15 @@
     </unit>
     <unit id="home.examples.software.cta">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:62</note>
+        <note category="location">src/app/features/services/services.data.ts:41</note>
       </notes>
       <segment>
         <source>Consultar por un sistema</source>
       </segment>
     </unit>
-    <unit id="services.automation.name">
-      <notes>
-        <note category="location">src/app/features/services/services.data.ts:68</note>
-      </notes>
-      <segment>
-        <source>Automatización e IA</source>
-      </segment>
-    </unit>
     <unit id="showcase.flow.hint">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:69</note>
+        <note category="location">src/app/features/services/services.data.ts:48</note>
       </notes>
       <segment>
         <source>Integraciones e IA</source>
@@ -1503,23 +1452,23 @@
     </unit>
     <unit id="services.automation.value">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:70</note>
+        <note category="location">src/app/features/services/services.data.ts:49</note>
       </notes>
       <segment>
         <source>Menos tareas manuales y sistemas conectados.</source>
       </segment>
     </unit>
-    <unit id="services.automation.titleV3">
+    <unit id="services.automation.titleV4">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:71</note>
+        <note category="location">src/app/features/services/services.data.ts:50</note>
       </notes>
       <segment>
-        <source>Que las tareas repetitivas se hagan solas.</source>
+        <source>Sistemas integrados, sin tareas repetidas.</source>
       </segment>
     </unit>
     <unit id="services.automation.ledeV3">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:72</note>
+        <note category="location">src/app/features/services/services.data.ts:51</note>
       </notes>
       <segment>
         <source>Conectamos tus herramientas y automatizamos los pasos manuales. IA solo donde aporta, con control humano.</source>
@@ -1527,7 +1476,7 @@
     </unit>
     <unit id="services.automation.now">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:73</note>
+        <note category="location">src/app/features/services/services.data.ts:52</note>
       </notes>
       <segment>
         <source>Datos cargados dos veces y transcripciones a mano.</source>
@@ -1535,7 +1484,7 @@
     </unit>
     <unit id="services.automation.after">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:74</note>
+        <note category="location">src/app/features/services/services.data.ts:53</note>
       </notes>
       <segment>
         <source>Información que fluye sola y se revisa cuando importa.</source>
@@ -1543,7 +1492,7 @@
     </unit>
     <unit id="services.automation.item1">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:76</note>
+        <note category="location">src/app/features/services/services.data.ts:55</note>
       </notes>
       <segment>
         <source>Integraciones (APIs)</source>
@@ -1551,7 +1500,7 @@
     </unit>
     <unit id="services.automation.item2">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:77</note>
+        <note category="location">src/app/features/services/services.data.ts:56</note>
       </notes>
       <segment>
         <source>ERP y CRM</source>
@@ -1559,7 +1508,7 @@
     </unit>
     <unit id="services.integration.cap4">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:78</note>
+        <note category="location">src/app/features/services/services.data.ts:57</note>
       </notes>
       <segment>
         <source>Pasarelas de pago</source>
@@ -1567,7 +1516,7 @@
     </unit>
     <unit id="services.automation.item4">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:79</note>
+        <note category="location">src/app/features/services/services.data.ts:58</note>
       </notes>
       <segment>
         <source>Lectura de documentos</source>
@@ -1575,7 +1524,7 @@
     </unit>
     <unit id="services.automation.item5">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:80</note>
+        <note category="location">src/app/features/services/services.data.ts:59</note>
       </notes>
       <segment>
         <source>Asistentes con IA</source>
@@ -1583,7 +1532,7 @@
     </unit>
     <unit id="services.automation.item6">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:81</note>
+        <note category="location">src/app/features/services/services.data.ts:60</note>
       </notes>
       <segment>
         <source>WhatsApp y email</source>
@@ -1591,10 +1540,106 @@
     </unit>
     <unit id="home.examples.automation.cta">
       <notes>
-        <note category="location">src/app/features/services/services.data.ts:83</note>
+        <note category="location">src/app/features/services/services.data.ts:62</note>
       </notes>
       <segment>
         <source>Consultar por automatización</source>
+      </segment>
+    </unit>
+    <unit id="showcase.web.hint">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:69</note>
+      </notes>
+      <segment>
+        <source>Sitios y páginas</source>
+      </segment>
+    </unit>
+    <unit id="services.web.value">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:70</note>
+      </notes>
+      <segment>
+        <source>Una web clara y rápida que genera consultas.</source>
+      </segment>
+    </unit>
+    <unit id="services.web.titleV4">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:71</note>
+      </notes>
+      <segment>
+        <source>Una web profesional que explica qué hacés.</source>
+      </segment>
+    </unit>
+    <unit id="services.web.ledeV3">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:72</note>
+      </notes>
+      <segment>
+        <source>Sitios y páginas a medida: claros para tus clientes, rápidos y preparados para buscadores.</source>
+      </segment>
+    </unit>
+    <unit id="services.web.now">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:73</note>
+      </notes>
+      <segment>
+        <source>Una web lenta o que no te representa.</source>
+      </segment>
+    </unit>
+    <unit id="services.web.after">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:74</note>
+      </notes>
+      <segment>
+        <source>Una web clara, rápida y fácil de contactar.</source>
+      </segment>
+    </unit>
+    <unit id="services.web.item2">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:77</note>
+      </notes>
+      <segment>
+        <source>Landing pages</source>
+      </segment>
+    </unit>
+    <unit id="services.web.item3">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:78</note>
+      </notes>
+      <segment>
+        <source>Formularios y reservas</source>
+      </segment>
+    </unit>
+    <unit id="services.web.item4">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:79</note>
+      </notes>
+      <segment>
+        <source>Catálogos de productos</source>
+      </segment>
+    </unit>
+    <unit id="services.web.item5">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:80</note>
+      </notes>
+      <segment>
+        <source>Rediseño de sitios existentes</source>
+      </segment>
+    </unit>
+    <unit id="services.web.item6">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:81</note>
+      </notes>
+      <segment>
+        <source>Sitios en varios idiomas</source>
+      </segment>
+    </unit>
+    <unit id="home.examples.web.cta">
+      <notes>
+        <note category="location">src/app/features/services/services.data.ts:83</note>
+      </notes>
+      <segment>
+        <source>Consultar por una web</source>
       </segment>
     </unit>
     <unit id="services.extra.support">
@@ -1725,17 +1770,6 @@
         <source>Solo donde aporta un beneficio concreto. Definimos qué datos puede usar y qué acciones necesitan aprobación humana.</source>
       </segment>
     </unit>
-    <unit id="nav.studio">
-      <notes>
-        <note category="location">src/app/features/studio/studio-page.html:4</note>
-        <note category="location">src/app/shared/footer/footer.html:18,20</note>
-        <note category="location">src/app/shared/header/header.html:25,27</note>
-        <note category="location">src/app/shared/header/header.html:73,75</note>
-      </notes>
-      <segment>
-        <source>Estudio</source>
-      </segment>
-    </unit>
     <unit id="studioPage.title">
       <notes>
         <note category="location">src/app/features/studio/studio-page.html:5,6</note>
@@ -1757,7 +1791,7 @@
         <note category="location">src/app/features/studio/studio-page.html:9,10</note>
       </notes>
       <segment>
-        <source>Un estudio boutique de ingeniería de software. Atención directa, decisiones claras y sistemas preparados para mantenerse y evolucionar.</source>
+        <source>Un estudio boutique de ingeniería de software en Córdoba, Argentina. Atención directa, decisiones claras y sistemas preparados para mantenerse y evolucionar.</source>
       </segment>
     </unit>
     <unit id="studioPage.position">
@@ -2137,7 +2171,7 @@
         <note category="location">src/app/shared/footer/footer.html:29,30</note>
       </notes>
       <segment>
-        <source>© ALANT · Software Engineering Studio</source>
+        <source>© ALANT · Software Engineering Studio · Córdoba, Argentina</source>
       </segment>
     </unit>
     <unit id="footer.back">
