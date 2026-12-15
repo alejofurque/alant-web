@@ -19,13 +19,8 @@ footer {
   gap: 12px;
 }
 .footer-brand {
+  --logo-height: 44px;
   align-self: start;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.footer-brand span {
-  color: var(--color-mint);
 }
 .footer-id p {
   margin: 0;

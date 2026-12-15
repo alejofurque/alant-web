@@ -1,13 +1,13 @@
 <header class="site-header">
   <div class="container header-inner">
     <a
-      class="wordmark"
+      class="brand"
       routerLink="/"
       (click)="closeMenu()"
       aria-label="ALANT, inicio"
       i18n-aria-label="@@nav.home"
-      >ALANT<span class="wordmark-dot" aria-hidden="true">.</span></a
-    >
+      ><app-logo
+    /></a>
     <nav class="desktop-nav" aria-label="Navegación principal" i18n-aria-label="@@nav.main">
       <a
         routerLink="/servicios"

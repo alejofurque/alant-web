@@ -16,14 +16,9 @@
   justify-content: space-between;
   gap: 24px;
 }
-.wordmark {
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.075em;
-  text-decoration: none;
-}
-.wordmark-dot {
-  color: var(--color-mint);
+.brand {
+  --logo-height: 40px;
+  flex: none;
 }
 .desktop-nav {
   display: flex;
@@ -54,6 +49,7 @@
 }
 .menu-button {
   display: none;
+  flex: none;
   width: 44px;
   height: 44px;
   border: 1px solid #526264;
@@ -109,13 +105,22 @@
   .header-cta {
     margin-left: auto;
   }
-  .wordmark {
-    font-size: 26px;
+  .brand {
+    --logo-height: 36px;
   }
 }
 @media (max-width: 380px) {
   .header-cta {
     gap: 10px;
     padding-inline: 12px;
+  }
+}
+/* Teléfonos muy angostos: entran el logo, el contacto y el menú sin achicar el botón. */
+@media (max-width: 350px) {
+  .brand {
+    --logo-height: 32px;
+  }
+  .header-cta app-arrow {
+    display: none;
   }
 }

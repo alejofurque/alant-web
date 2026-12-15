@@ -17,6 +17,8 @@ for (const file of await readdir(root, { recursive: true })) {
   );
 }
 assert.deepEqual(Object.keys(manifest.routes).sort(), [...paths].sort());
+for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'compartir.jpg'])
+  assert.ok((await stat(resolve(root, file))).size > 0, `${file}: missing brand asset`);
 const pages = new Map();
 for (const path of paths) {
   const html = await readFile(resolve(root, `.${path}`, 'index.html'), 'utf8');
@@ -41,6 +43,13 @@ for (const path of paths) {
   assert.match(document.title, /ALANT/);
   assert.ok(document.querySelector('meta[name="description"]').content.length > 40);
   assert.equal(document.querySelector('meta[property="og:title"]').content, document.title);
+  for (const brand of ['app-header .brand svg', 'app-footer .footer-brand svg'])
+    assert.equal(document.querySelectorAll(brand).length, 1, `${path}: ${brand}`);
+  if (configuration.origin)
+    assert.equal(
+      document.querySelector('meta[property="og:image"]').content,
+      `${configuration.origin}/compartir.jpg`,
+    );
   assert.equal(document.querySelector('link[hreflang="en"]'), null);
   assert.equal(document.querySelector('nav a[href*="proyectos"]'), null);
   assert.equal(document.querySelector('img[src*="precision-mint-board"]'), null);

@@ -2182,7 +2182,7 @@
     </unit>
     <unit id="nav.closeMenu">
       <notes>
-        <note category="location">src/app/shared/header/header.ts:17</note>
+        <note category="location">src/app/shared/header/header.ts:18</note>
       </notes>
       <segment>
         <source>Cerrar menú</source>
@@ -2190,7 +2190,7 @@
     </unit>
     <unit id="nav.openMenu">
       <notes>
-        <note category="location">src/app/shared/header/header.ts:18</note>
+        <note category="location">src/app/shared/header/header.ts:19</note>
       </notes>
       <segment>
         <source>Abrir menú</source>

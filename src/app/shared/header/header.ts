@@ -1,11 +1,12 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { Arrow } from '../arrow/arrow';
+import { Logo } from '../logo/logo';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-header',
-  imports: [Arrow, RouterLink, RouterLinkActive],
+  imports: [Arrow, Logo, RouterLink, RouterLinkActive],
   templateUrl: './header.html',
   styleUrl: './header.css',
   host: { '(document:keydown.escape)': 'closeMenu(true)' },

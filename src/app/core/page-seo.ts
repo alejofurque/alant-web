@@ -24,6 +24,12 @@ export class PageSeo extends TitleStrategy {
       name: 'robots',
       content: publication.indexable && !missing ? 'index, follow' : 'noindex, nofollow',
     });
+    // Las redes necesitan la dirección completa de la imagen.
+    if (publication.origin)
+      this.meta.updateTag({
+        property: 'og:image',
+        content: new URL('/compartir.jpg', publication.origin).href,
+      });
     this.document.querySelector('link[rel="canonical"]')?.remove();
     this.meta.removeTag('property="og:url"');
     if (publication.origin && !missing) {
